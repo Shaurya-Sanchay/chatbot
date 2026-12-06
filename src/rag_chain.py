@@ -50,6 +50,7 @@ def format_sources_markdown(docs: list[Document]) -> str:
 
 
 def get_llm(model_name: str | None = None) -> ChatGroq:
+    load_dotenv()
     api_key = os.getenv("GROQ_API_KEY")
     if not api_key:
         raise ValueError(
