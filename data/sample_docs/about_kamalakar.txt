@@ -1,0 +1,43 @@
+Kamalakar Marthineni — Profile Knowledge Base
+
+Education:
+- Master of Science in Computer Science, Roosevelt University, Chicago, IL. Graduated May 2026. GPA 3.53.
+- Bachelor of Technology in Computer Science, JNTU (Jawaharlal Nehru Technological University). Graduated 2024.
+
+Location: Chicago, Illinois, United States.
+
+Work authorization: Authorized to work in the United States on OPT. Visa sponsorship is required for long-term employment.
+
+Technical skills:
+- Programming: Python, SQL
+- Machine learning: NumPy, Pandas, Scikit-learn, feature engineering, cross-validation, model evaluation
+- Deep learning: Custom neural networks from scratch (Softmax, Cross-Entropy, backpropagation) using NumPy
+- Generative AI: LangChain, RAG pipelines, vector embeddings, prompt engineering, Streamlit
+- Cloud: AWS Academy Cloud Developing certification (Amazon Web Services)
+
+Projects:
+1. Cricket Player Performance Prediction (Capstone, 2022-2023)
+   - End-to-end ML pipeline on 10,000+ cricket match records
+   - Compared Linear Regression, Random Forest, and Decision Trees
+   - Python, Pandas, NumPy, Scikit-learn
+
+2. Neural Network Classifier — Multi-Class (2025)
+   - Built from scratch with NumPy only (no TensorFlow/PyTorch)
+   - Softmax, Cross-Entropy loss, backpropagation
+   - Datasets: Iris, Digits, Wine
+
+3. LangChain RAG Chatbot (2025-Present)
+   - Document ingestion, chunking, embeddings, vector search, LLM answers
+   - Streamlit web interface
+   - Demonstrates enterprise-style Q&A over a custom knowledge base
+
+Career interests:
+- Software development roles (Python, backend, full-stack fundamentals)
+- Data science roles (ML pipelines, analytics, modeling)
+- Machine learning and applied AI engineering
+
+Contact:
+- Email: kamalakar.geek@gmail.com
+- Portfolio: https://kamalakar-dev.vercel.app
+- GitHub: https://github.com/kamalakar-marthineni
+- LinkedIn: https://www.linkedin.com/in/kamalakar-marthineni-743a6b22b

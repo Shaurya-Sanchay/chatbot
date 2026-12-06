@@ -1,0 +1,40 @@
+RAG and LangChain — FAQ (for learning and demos)
+
+What is RAG?
+Retrieval-Augmented Generation (RAG) is a pattern where a large language model (LLM) answers questions using external documents retrieved at query time, instead of relying only on its training data. This reduces hallucinations and lets the app use private or up-to-date information.
+
+Why use RAG instead of fine-tuning?
+- Fine-tuning is expensive and slow to update when documents change.
+- RAG lets you swap or add documents without retraining the model.
+- Good for Q&A over company PDFs, resumes, manuals, and support docs.
+
+Typical RAG pipeline steps:
+1. Ingestion: Load PDFs, text files, or web pages.
+2. Chunking: Split long documents into smaller pieces (e.g. 500-1000 characters) with overlap so sentences are not cut awkwardly.
+3. Embedding: Convert each chunk into a vector (list of numbers) that captures meaning.
+4. Vector database: Store chunk vectors (this project uses ChromaDB on disk).
+5. Query: User asks a question; embed the question with the same model.
+6. Retrieval: Find the top-k most similar chunks (cosine similarity).
+7. Augmentation: Insert retrieved chunks into the LLM prompt as "context."
+8. Generation: LLM writes an answer grounded in that context.
+
+What is LangChain?
+LangChain is a Python framework that connects loaders, splitters, embeddings, vector stores, retrievers, prompts, and LLMs into a pipeline. It saves boilerplate when building RAG apps.
+
+What are vector embeddings?
+Embeddings map text to dense vectors so similar meanings are close in vector space. Example model in this project: sentence-transformers/all-MiniLM-L6-v2 (runs locally, free).
+
+What is ChromaDB?
+Chroma is an open-source vector database. It stores embeddings and metadata and supports similarity search.
+
+What LLM does this project use?
+Groq API with a fast open model (default: llama-3.1-8b-instant). Groq offers a free tier suitable for learning and demos.
+
+What is Streamlit?
+Streamlit turns Python scripts into web apps quickly. Used here for chat UI, file upload, and rebuild buttons.
+
+Interview talking points:
+- I implemented document loaders, recursive text splitting, HuggingFace embeddings, Chroma persistence, similarity retrieval (k=4), and a grounded prompt template.
+- I return source chunks in the UI so users can verify answers (transparency / trust).
+- Trade-offs: chunk size affects recall; larger k adds noise; small k may miss context.
+- Future improvements: hybrid search, reranking, conversation memory, evaluation metrics, deploy on Streamlit Community Cloud.
