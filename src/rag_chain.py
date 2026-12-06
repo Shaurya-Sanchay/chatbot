@@ -150,8 +150,13 @@ def ask_question(
     search_query = condense_question(question, chat_history, llm)
     docs = retriever.invoke(search_query)[:top_k]
     context = format_docs(docs)
+    history_text = format_chat_history(chat_history or [], max_messages=4) or "None"
 
     prompt = ChatPromptTemplate.from_template(RAG_PROMPT)
     chain = prompt | llm | StrOutputParser()
-    answer = chain.invoke({"context": context, "question": search_query})
+    answer = chain.invoke(
+        {"chat_history": history_text, "context": context, "question": search_query}
+    ).strip()
+    if not answer:
+        answer = "I couldn't generate a response from the retrieved chunks. Please try rephrasing your question."
     return answer, docs
