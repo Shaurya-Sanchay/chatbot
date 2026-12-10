@@ -150,6 +150,9 @@ chatbot/
 | `No module named src` | Run all commands from inside the root `chatbot/` directory. |
 
 ---
+## Demo
+
+https://github.com/user-attachments/assets/17ac6a32-79c6-4c83-afcc-e569cd2dec28
 
 ## Author
 
