@@ -154,6 +154,15 @@ chatbot/
 
 https://github.com/user-attachments/assets/17ac6a32-79c6-4c83-afcc-e569cd2dec28
 
+## Tech Stack
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white)
+![ChromaDB](https://img.shields.io/badge/ChromaDB-Vector_DB-orange?style=for-the-badge)
+![BM25](https://img.shields.io/badge/BM25-Keyword_Search-blue?style=for-the-badge)
+![Groq](https://img.shields.io/badge/Groq-LLM_Inference-F55036?style=for-the-badge)
+
 ## Author
 
 Shaurya Sanchay — [GitHub](https://github.com/Shaurya-Sanchay)
