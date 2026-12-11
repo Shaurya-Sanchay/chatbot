@@ -1,0 +1,2861 @@
+{
+  "config": {
+    "dataset": "eval/dataset.jsonl",
+    "dataset_sha256": "06cf0b03db9bab93",
+    "split": "dev",
+    "git_commit": "195103b",
+    "git_dirty": true,
+    "kb_chunk_count": 760,
+    "model": "openai/gpt-oss-20b",
+    "judge_model": null,
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "top_k": 4,
+    "retriever": "hybrid",
+    "weights": [
+      0.5,
+      0.5
+    ],
+    "search_type": "similarity",
+    "use_reranker": true,
+    "rerank_candidate_k": 12,
+    "chunk_size": 800,
+    "chunk_overlap": 120,
+    "retrieval_only": true,
+    "repeats": 1,
+    "timestamp_utc": "2026-12-11T04:49:03.282887+00:00"
+  },
+  "summary": {
+    "overall": {
+      "count": 57,
+      "hit_rate": 0.8723,
+      "mrr": 0.7784,
+      "recall": 0.8085,
+      "precision": 0.383,
+      "token_f1": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "latency_s": 0.2633,
+      "ci_95": {
+        "hit_rate": [
+          0.766,
+          0.9574
+        ],
+        "mrr": [
+          0.6631,
+          0.8759
+        ],
+        "recall": [
+          0.6915,
+          0.9043
+        ]
+      },
+      "p50_latency_s": 0.2047,
+      "p95_latency_s": 0.353
+    },
+    "by_type": {
+      "conceptual": {
+        "count": 10,
+        "hit_rate": 0.7,
+        "mrr": 0.6,
+        "recall": 0.7,
+        "precision": 0.3,
+        "token_f1": null,
+        "refusal_accuracy": null,
+        "citation_hit": null,
+        "citation_recall": null,
+        "citation_precision": null,
+        "llm_correctness": null,
+        "llm_faithfulness": null,
+        "latency_s": 0.2093,
+        "p50_latency_s": 0.1849,
+        "p95_latency_s": 0.3206
+      },
+      "exact_term": {
+        "count": 10,
+        "hit_rate": 1.0,
+        "mrr": 0.9333,
+        "recall": 1.0,
+        "precision": 0.475,
+        "token_f1": null,
+        "refusal_accuracy": null,
+        "citation_hit": null,
+        "citation_recall": null,
+        "citation_precision": null,
+        "llm_correctness": null,
+        "llm_faithfulness": null,
+        "latency_s": 0.2123,
+        "p50_latency_s": 0.2069,
+        "p95_latency_s": 0.2422
+      },
+      "factual": {
+        "count": 10,
+        "hit_rate": 0.9,
+        "mrr": 0.825,
+        "recall": 0.9,
+        "precision": 0.375,
+        "token_f1": null,
+        "refusal_accuracy": null,
+        "citation_hit": null,
+        "citation_recall": null,
+        "citation_precision": null,
+        "llm_correctness": null,
+        "llm_faithfulness": null,
+        "latency_s": 0.4859,
+        "p50_latency_s": 0.2051,
+        "p95_latency_s": 1.7343
+      },
+      "follow_up": {
+        "count": 8,
+        "hit_rate": 0.875,
+        "mrr": 0.8125,
+        "recall": 0.8125,
+        "precision": 0.2812,
+        "token_f1": null,
+        "refusal_accuracy": null,
+        "citation_hit": null,
+        "citation_recall": null,
+        "citation_precision": null,
+        "llm_correctness": null,
+        "llm_faithfulness": null,
+        "latency_s": 0.2071,
+        "p50_latency_s": 0.202,
+        "p95_latency_s": 0.2419
+      },
+      "multi_hop": {
+        "count": 9,
+        "hit_rate": 0.8889,
+        "mrr": 0.7222,
+        "recall": 0.6111,
+        "precision": 0.4722,
+        "token_f1": null,
+        "refusal_accuracy": null,
+        "citation_hit": null,
+        "citation_recall": null,
+        "citation_precision": null,
+        "llm_correctness": null,
+        "llm_faithfulness": null,
+        "latency_s": 0.2025,
+        "p50_latency_s": 0.2059,
+        "p95_latency_s": 0.2268
+      },
+      "unanswerable": {
+        "count": 10,
+        "hit_rate": null,
+        "mrr": null,
+        "recall": null,
+        "precision": null,
+        "token_f1": null,
+        "refusal_accuracy": null,
+        "citation_hit": null,
+        "citation_recall": null,
+        "citation_precision": null,
+        "llm_correctness": null,
+        "llm_faithfulness": null,
+        "latency_s": 0.2454,
+        "p50_latency_s": 0.2193,
+        "p95_latency_s": 0.3597
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "q01",
+      "split": "dev",
+      "type": "factual",
+      "question": "What university and degree did Kamalakar Marthineni graduate from in May 2026, and what was his GPA?",
+      "ground_truth": "Master of Science in Computer Science from Roosevelt University, Chicago, IL, with a GPA of 3.53.",
+      "relevant_sources": [
+        "about_kamalakar.txt"
+      ],
+      "relevant_pages": [],
+      "retrieved_citations": [
+        {
+          "source": "about_kamalakar.txt",
+          "page": null
+        },
+        {
+          "source": "about_kamalakar.txt",
+          "page": null
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 13
+        },
+        {
+          "source": "hyde_gao_2022.pdf",
+          "page": 8
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 2.9511,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q02",
+      "split": "dev",
+      "type": "factual",
+      "question": "What local embedding model is used in this LangChain RAG project?",
+      "ground_truth": "sentence-transformers/all-MiniLM-L6-v2",
+      "relevant_sources": [
+        "rag_and_langchain_faq.txt"
+      ],
+      "relevant_pages": [],
+      "retrieved_citations": [
+        {
+          "source": "rag_and_langchain_faq.txt",
+          "page": null
+        },
+        {
+          "source": "rag_and_langchain_faq.txt",
+          "page": null
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 2
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 5
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 0.247,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q03",
+      "split": "dev",
+      "type": "factual",
+      "question": "What pre-trained seq2seq generator model and parameter count does Lewis et al.'s RAG paper use?",
+      "ground_truth": "BART-large, a pre-trained seq2seq transformer with 400M parameters (406M trainable parameters).",
+      "relevant_sources": [
+        "rag_lewis_2020.pdf"
+      ],
+      "relevant_pages": [
+        3
+      ],
+      "retrieved_citations": [
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 2
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 1
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 1
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 2
+        }
+      ],
+      "hit_rate": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "latency_s": 0.2006,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q04",
+      "split": "dev",
+      "type": "factual",
+      "question": "Which Wikipedia dump date and chunk size did Lewis et al. use for their non-parametric knowledge index?",
+      "ground_truth": "The December 2018 Wikipedia dump, split into disjoint 100-word chunks totaling 21M documents.",
+      "relevant_sources": [
+        "rag_lewis_2020.pdf"
+      ],
+      "relevant_pages": [
+        4
+      ],
+      "retrieved_citations": [
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 4
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 4
+        },
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 14
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 20
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 0.1983,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q05",
+      "split": "dev",
+      "type": "factual",
+      "question": "How many identical layers and what output dimension d_model do the Transformer encoder and decoder stacks have?",
+      "ground_truth": "N = 6 identical layers and output dimension d_model = 512.",
+      "relevant_sources": [
+        "attention_vaswani_2017.pdf"
+      ],
+      "relevant_pages": [
+        3
+      ],
+      "retrieved_citations": [
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 3
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 3
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 5
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 5
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 0.2024,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q06",
+      "split": "dev",
+      "type": "factual",
+      "question": "What GPU hardware and how many training steps were used for the base and big Transformer models?",
+      "ground_truth": "One machine with 8 NVIDIA P100 GPUs; base models trained for 100,000 steps (12 hours) and big models for 300,000 steps (3.5 days).",
+      "relevant_sources": [
+        "attention_vaswani_2017.pdf"
+      ],
+      "relevant_pages": [
+        7
+      ],
+      "retrieved_citations": [
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 7
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 8
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 7
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 8
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 0.2294,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q07",
+      "split": "dev",
+      "type": "factual",
+      "question": "What two unsupervised pre-training corpora and word counts did BERT use?",
+      "ground_truth": "BooksCorpus (800M words) and English Wikipedia (2,500M words).",
+      "relevant_sources": [
+        "bert_devlin_2018.pdf"
+      ],
+      "relevant_pages": [
+        5
+      ],
+      "retrieved_citations": [
+        {
+          "source": "bart_lewis_2019.pdf",
+          "page": 7
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 9
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 14
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 5
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 0.25,
+      "recall": 1.0,
+      "precision": 0.25,
+      "latency_s": 0.2008,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q08",
+      "split": "dev",
+      "type": "factual",
+      "question": "What proportion of WordPiece tokens are masked at random during BERT's Masked LM pre-training?",
+      "ground_truth": "15% of all WordPiece tokens in each sequence are masked at random.",
+      "relevant_sources": [
+        "bert_devlin_2018.pdf"
+      ],
+      "relevant_pages": [
+        4
+      ],
+      "retrieved_citations": [
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 4
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 16
+        },
+        {
+          "source": "bart_lewis_2019.pdf",
+          "page": 4
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 12
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.25,
+      "latency_s": 0.2192,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q09",
+      "split": "dev",
+      "type": "factual",
+      "question": "What batch size, learning rate, and dropout rate were used to train the main DPR model?",
+      "ground_truth": "Batch size 128, learning rate 10^-5 using Adam, and dropout rate 0.1.",
+      "relevant_sources": [
+        "dpr_karpukhin_2020.pdf"
+      ],
+      "relevant_pages": [
+        5
+      ],
+      "retrieved_citations": [
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 5
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 19
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 13
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 8
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.25,
+      "latency_s": 0.2045,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q10",
+      "split": "dev",
+      "type": "factual",
+      "question": "What distribution and lambda parameter does BART's Text Infilling use to sample span lengths?",
+      "ground_truth": "A Poisson distribution with lambda = 3.",
+      "relevant_sources": [
+        "bart_lewis_2019.pdf"
+      ],
+      "relevant_pages": [
+        3
+      ],
+      "retrieved_citations": [
+        {
+          "source": "bart_lewis_2019.pdf",
+          "page": 3
+        },
+        {
+          "source": "bart_lewis_2019.pdf",
+          "page": 1
+        },
+        {
+          "source": "bart_lewis_2019.pdf",
+          "page": 3
+        },
+        {
+          "source": "bart_lewis_2019.pdf",
+          "page": 6
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 0.2057,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q16",
+      "split": "dev",
+      "type": "exact_term",
+      "question": "What exact BLEU score and training cost in FLOPs did Transformer (big) achieve on WMT 2014 EN-DE in Table 2?",
+      "ground_truth": "28.4 BLEU and 2.3 * 10^19 FLOPs.",
+      "relevant_sources": [
+        "attention_vaswani_2017.pdf"
+      ],
+      "relevant_pages": [
+        8
+      ],
+      "retrieved_citations": [
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 8
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 8
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 1
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 8
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.75,
+      "latency_s": 0.2313,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q17",
+      "split": "dev",
+      "type": "exact_term",
+      "question": "In Adam optimizer settings for the Transformer, what exact values were used for beta1, beta2, epsilon, and warmup_steps?",
+      "ground_truth": "beta1 = 0.9, beta2 = 0.98, epsilon = 10^-9, and warmup_steps = 4000.",
+      "relevant_sources": [
+        "attention_vaswani_2017.pdf"
+      ],
+      "relevant_pages": [
+        7
+      ],
+      "retrieved_citations": [
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 7
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 13
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 8
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 2
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.25,
+      "latency_s": 0.2113,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q18",
+      "split": "dev",
+      "type": "exact_term",
+      "question": "What is the WSJ 23 F1 score of Transformer (4 layers) in the semi-supervised constituency parsing setting?",
+      "ground_truth": "92.7 F1",
+      "relevant_sources": [
+        "attention_vaswani_2017.pdf"
+      ],
+      "relevant_pages": [
+        10
+      ],
+      "retrieved_citations": [
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 10
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 9
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 10
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 1
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 0.1954,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q19",
+      "split": "dev",
+      "type": "exact_term",
+      "question": "In Table 1 of the RAG paper, what are the NQ and CT test Exact Match scores for RAG-Seq.?",
+      "ground_truth": "44.5 on NQ and 52.2 on CT.",
+      "relevant_sources": [
+        "rag_lewis_2020.pdf"
+      ],
+      "relevant_pages": [
+        6
+      ],
+      "retrieved_citations": [
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 8
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 4
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 6
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 8
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 0.3333333333333333,
+      "recall": 1.0,
+      "precision": 0.25,
+      "latency_s": 0.2391,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q20",
+      "split": "dev",
+      "type": "exact_term",
+      "question": "In Table 6 of the RAG paper, what Exact Match score did RAG-Token-BM25 achieve on NQ and what label accuracy on FVR-2?",
+      "ground_truth": "29.7 Exact Match on NQ and 91.6 label accuracy on FVR-2.",
+      "relevant_sources": [
+        "rag_lewis_2020.pdf"
+      ],
+      "relevant_pages": [
+        8
+      ],
+      "retrieved_citations": [
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 8
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 8
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 8
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 8
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.75,
+      "latency_s": 0.2209,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q21",
+      "split": "dev",
+      "type": "exact_term",
+      "question": "What is Kamalakar Marthineni's GitHub URL and email address?",
+      "ground_truth": "GitHub: https://github.com/kamalakar-marthineni, Email: kamalakar.geek@gmail.com",
+      "relevant_sources": [
+        "about_kamalakar.txt"
+      ],
+      "relevant_pages": [],
+      "retrieved_citations": [
+        {
+          "source": "about_kamalakar.txt",
+          "page": null
+        },
+        {
+          "source": "about_kamalakar.txt",
+          "page": null
+        },
+        {
+          "source": "hyde_gao_2022.pdf",
+          "page": 8
+        },
+        {
+          "source": "rag_and_langchain_faq.txt",
+          "page": null
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 0.196,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q22",
+      "split": "dev",
+      "type": "exact_term",
+      "question": "What are the exact layer count L, hidden size H, attention heads A, and total parameters for BERTBASE and BERTLARGE?",
+      "ground_truth": "BERTBASE: L=12, H=768, A=12, 110M parameters; BERTLARGE: L=24, H=1024, A=16, 340M parameters.",
+      "relevant_sources": [
+        "bert_devlin_2018.pdf"
+      ],
+      "relevant_pages": [
+        3
+      ],
+      "retrieved_citations": [
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 3
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 9
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 8
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 9
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.25,
+      "latency_s": 0.2025,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q23",
+      "split": "dev",
+      "type": "exact_term",
+      "question": "In Table 3 of the BERT paper, what were BERTLARGE (Single) Dev and Test EM/F1 scores on SQuAD 2.0?",
+      "ground_truth": "Dev: 78.7 EM and 81.9 F1; Test: 80.0 EM and 83.1 F1.",
+      "relevant_sources": [
+        "bert_devlin_2018.pdf"
+      ],
+      "relevant_pages": [
+        7
+      ],
+      "retrieved_citations": [
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 7
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 7
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 6
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 9
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 0.2448,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q24",
+      "split": "dev",
+      "type": "exact_term",
+      "question": "How many questions per second does DPR with FAISS process compared to BM25/Lucene in Section 5.4?",
+      "ground_truth": "DPR with FAISS processes 995.0 questions per second (returning top 100 passages), compared to 23.7 questions per second per CPU thread for BM25/Lucene.",
+      "relevant_sources": [
+        "dpr_karpukhin_2020.pdf"
+      ],
+      "relevant_pages": [
+        7
+      ],
+      "retrieved_citations": [
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 7
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 7
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 5
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 8
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 0.1978,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q25",
+      "split": "dev",
+      "type": "exact_term",
+      "question": "What exact number of passages were created in DPR's Dec. 20, 2018 English Wikipedia pre-processing?",
+      "ground_truth": "21,015,324 passages.",
+      "relevant_sources": [
+        "dpr_karpukhin_2020.pdf"
+      ],
+      "relevant_pages": [
+        4
+      ],
+      "retrieved_citations": [
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 4
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 2
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 13
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 4
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 0.1836,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q31",
+      "split": "dev",
+      "type": "conceptual",
+      "question": "Why does retrieval-augmented generation avoid updating the document encoder during joint training?",
+      "ground_truth": "Updating the document encoder during training is costly because it requires periodically rebuilding the document index (as REALM does), and keeping it fixed still gives strong performance.",
+      "relevant_sources": [
+        "rag_lewis_2020.pdf"
+      ],
+      "relevant_pages": [
+        4
+      ],
+      "retrieved_citations": [
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 12
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 4
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 2
+        },
+        {
+          "source": "hyde_gao_2022.pdf",
+          "page": 2
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 0.5,
+      "recall": 1.0,
+      "precision": 0.25,
+      "latency_s": 0.1973,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q32",
+      "split": "dev",
+      "type": "conceptual",
+      "question": "How does the Transformer architecture capture token ordering without using recurrent or convolutional layers?",
+      "ground_truth": "It adds sinusoidal positional encodings (sine and cosine functions of different frequencies) of dimension d_model to the input embeddings at the bottoms of the encoder and decoder stacks.",
+      "relevant_sources": [
+        "attention_vaswani_2017.pdf"
+      ],
+      "relevant_pages": [
+        6
+      ],
+      "retrieved_citations": [
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 10
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 2
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 9
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 2
+        }
+      ],
+      "hit_rate": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "latency_s": 0.1863,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q33",
+      "split": "dev",
+      "type": "conceptual",
+      "question": "Why do Vaswani et al. scale down the dot-product attention scores before applying softmax?",
+      "ground_truth": "For large values of d_k, dot products grow large in magnitude and push the softmax function into regions with extremely small gradients; scaling by 1/sqrt(d_k) counteracts this.",
+      "relevant_sources": [
+        "attention_vaswani_2017.pdf"
+      ],
+      "relevant_pages": [
+        4
+      ],
+      "retrieved_citations": [
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 4
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 12
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 4
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 1
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 0.1776,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q34",
+      "split": "dev",
+      "type": "conceptual",
+      "question": "What advantages does retrieval-augmented generation have over fine-tuning an LLM directly on domain documents?",
+      "ground_truth": "Fine-tuning is expensive and slow to update when documents change, whereas RAG lets you swap or add documents without retraining and works well for Q&A over private or up-to-date documents.",
+      "relevant_sources": [
+        "rag_and_langchain_faq.txt"
+      ],
+      "relevant_pages": [],
+      "retrieved_citations": [
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 2
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 1
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 3
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 2
+        }
+      ],
+      "hit_rate": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "latency_s": 0.408,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q35",
+      "split": "dev",
+      "type": "conceptual",
+      "question": "What failure mode did the RAG authors observe during story generation where the retriever stopped depending on the input?",
+      "ground_truth": "Retrieval collapse: the retrieval component learned to retrieve the same documents regardless of the input, causing the generator to ignore the documents and perform like BART.",
+      "relevant_sources": [
+        "rag_lewis_2020.pdf"
+      ],
+      "relevant_pages": [
+        19
+      ],
+      "retrieved_citations": [
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 19
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 19
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 2
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 1
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 0.176,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q36",
+      "split": "dev",
+      "type": "conceptual",
+      "question": "How does multi-head attention improve upon using a single attention head in the Transformer?",
+      "ground_truth": "Multi-head attention linearly projects queries, keys, and values h times to jointly attend to information from different representation subspaces at different positions, whereas averaging with a single head inhibits this.",
+      "relevant_sources": [
+        "attention_vaswani_2017.pdf"
+      ],
+      "relevant_pages": [
+        4,
+        5
+      ],
+      "retrieved_citations": [
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 5
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 5
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 4
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 3
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.75,
+      "latency_s": 0.1757,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q37",
+      "split": "dev",
+      "type": "conceptual",
+      "question": "Why must DPR's similarity function between question and passage be decomposable instead of using full cross-attention?",
+      "ground_truth": "The similarity function must be decomposable so that the representations of the entire collection of passages can be pre-computed independently of the query.",
+      "relevant_sources": [
+        "dpr_karpukhin_2020.pdf"
+      ],
+      "relevant_pages": [
+        3
+      ],
+      "retrieved_citations": [
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 3
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 12
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 7
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 6
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.25,
+      "latency_s": 0.1835,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q38",
+      "split": "dev",
+      "type": "conceptual",
+      "question": "Why does BERT use Masked Language Modeling instead of standard left-to-right or right-to-left conditional language modeling?",
+      "ground_truth": "Standard conditional LMs can only train unidirectionally because bidirectional conditioning would allow each word to indirectly see itself in a multi-layered context; MLM masks random tokens so a deep bidirectional representation can be learned.",
+      "relevant_sources": [
+        "bert_devlin_2018.pdf"
+      ],
+      "relevant_pages": [
+        4
+      ],
+      "retrieved_citations": [
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 4
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 2
+        },
+        {
+          "source": "bart_lewis_2019.pdf",
+          "page": 7
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 4
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 0.1797,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q39",
+      "split": "dev",
+      "type": "conceptual",
+      "question": "How does HyDE filter out factually incorrect hallucinations generated inside the hypothetical document?",
+      "ground_truth": "An unsupervised contrastively learned encoder encodes the hypothetical document into an embedding vector, and its dense bottleneck grounds that vector to real corpus documents via vector similarity search.",
+      "relevant_sources": [
+        "hyde_gao_2022.pdf"
+      ],
+      "relevant_pages": [
+        1
+      ],
+      "retrieved_citations": [
+        {
+          "source": "hyde_gao_2022.pdf",
+          "page": 2
+        },
+        {
+          "source": "hyde_gao_2022.pdf",
+          "page": 1
+        },
+        {
+          "source": "hyde_gao_2022.pdf",
+          "page": 2
+        },
+        {
+          "source": "hyde_gao_2022.pdf",
+          "page": 4
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 0.5,
+      "recall": 1.0,
+      "precision": 0.25,
+      "latency_s": 0.2137,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q40",
+      "split": "dev",
+      "type": "conceptual",
+      "question": "What U-shaped performance pattern did Liu et al. observe when varying where relevant evidence sits inside a long prompt?",
+      "ground_truth": "Performance is highest when relevant information appears at the very beginning or end of the input context, and degrades significantly when models must access relevant information in the middle.",
+      "relevant_sources": [
+        "lost_in_middle_liu_2023.pdf"
+      ],
+      "relevant_pages": [
+        1,
+        5
+      ],
+      "retrieved_citations": [
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 9
+        },
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 15
+        },
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 8
+        },
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 2
+        }
+      ],
+      "hit_rate": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "latency_s": 0.195,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q46",
+      "split": "dev",
+      "type": "multi_hop",
+      "question": "Compare the decoding algorithms of RAG-Token and RAG-Sequence, and explain which one performs better on Jeopardy Question Generation and why.",
+      "ground_truth": "RAG-Token acts as a standard autoregressive generator with per-token marginalized probabilities decoded via standard beam search, whereas RAG-Sequence runs beam search per document and aggregates scores via Thorough or Fast Decoding. RAG-Token performs better on Jeopardy Question Generation (17.3 vs 14.7 Q-BLEU-1) because it can combine content from multiple retrieved documents within a single response.",
+      "relevant_sources": [
+        "rag_lewis_2020.pdf"
+      ],
+      "relevant_pages": [
+        4,
+        6
+      ],
+      "retrieved_citations": [
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 6
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 6
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 17
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 8
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 0.5,
+      "precision": 0.5,
+      "latency_s": 0.2073,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q47",
+      "split": "dev",
+      "type": "multi_hop",
+      "question": "In the Transformer base model, how many attention heads h and key/value dimensions are used, and how does dev BLEU in Table 3 change with single-head attention?",
+      "ground_truth": "The base model uses h = 8 heads with d_k = d_v = 64 (dev BLEU 25.8); with single-head attention (h = 1, d_k = d_v = 512), dev BLEU drops by 0.9 to 24.9.",
+      "relevant_sources": [
+        "attention_vaswani_2017.pdf"
+      ],
+      "relevant_pages": [
+        5,
+        9
+      ],
+      "retrieved_citations": [
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 5
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 3
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 9
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 5
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.75,
+      "latency_s": 0.2011,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q48",
+      "split": "dev",
+      "type": "multi_hop",
+      "question": "What are the sequential operations and maximum path length of self-attention versus recurrent layers, and when is self-attention faster in computational complexity?",
+      "ground_truth": "Self-attention has O(1) sequential operations and O(1) maximum path length versus O(n) and O(n) for recurrent layers; self-attention is faster when the sequence length n is smaller than the representation dimensionality d.",
+      "relevant_sources": [
+        "attention_vaswani_2017.pdf"
+      ],
+      "relevant_pages": [
+        6,
+        7
+      ],
+      "retrieved_citations": [
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 6
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 6
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 6
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 7
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "latency_s": 0.1794,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q49",
+      "split": "dev",
+      "type": "multi_hop",
+      "question": "How does the Wikipedia index in Lewis et al.'s RAG paper compare in chunking and vector database to the pipeline described in this project's RAG FAQ?",
+      "ground_truth": "Lewis et al. split Wikipedia into disjoint 100-word chunks (21M documents) indexed with FAISS and HNSW, whereas this project's FAQ describes splitting documents into 500-1000 character chunks, embedding them with all-MiniLM-L6-v2, and storing them in ChromaDB.",
+      "relevant_sources": [
+        "rag_lewis_2020.pdf",
+        "rag_and_langchain_faq.txt"
+      ],
+      "relevant_pages": [
+        4
+      ],
+      "retrieved_citations": [
+        {
+          "source": "rag_and_langchain_faq.txt",
+          "page": null
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 7
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 2
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 1
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 0.5,
+      "precision": 0.25,
+      "latency_s": 0.2322,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q50",
+      "split": "dev",
+      "type": "multi_hop",
+      "question": "What neural network project did Kamalakar build from scratch in 2025, and what datasets and deep learning techniques did it use?",
+      "ground_truth": "A Multi-Class Neural Network Classifier built from scratch using only NumPy (no TensorFlow/PyTorch) with Softmax, Cross-Entropy loss, and backpropagation on the Iris, Digits, and Wine datasets.",
+      "relevant_sources": [
+        "about_kamalakar.txt"
+      ],
+      "relevant_pages": [],
+      "retrieved_citations": [
+        {
+          "source": "about_kamalakar.txt",
+          "page": null
+        },
+        {
+          "source": "about_kamalakar.txt",
+          "page": null
+        },
+        {
+          "source": "hyde_gao_2022.pdf",
+          "page": 1
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 11
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 0.2059,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q51",
+      "split": "dev",
+      "type": "multi_hop",
+      "question": "How does DPR compare against BM25 in Natural Questions Top-20 retrieval accuracy (Table 2) and end-to-end Exact Match accuracy (Table 4)?",
+      "ground_truth": "In Table 2, Single DPR achieves 78.4% and Multi DPR achieves 79.4% Top-20 retrieval accuracy on NQ vs. 59.1% for BM25. In Table 4, DPR achieves 41.5 EM on NQ end-to-end QA vs. 32.6 for BM25.",
+      "relevant_sources": [
+        "dpr_karpukhin_2020.pdf"
+      ],
+      "relevant_pages": [
+        5,
+        8
+      ],
+      "retrieved_citations": [
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 12
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 5
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 6
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 5
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 0.5,
+      "recall": 0.5,
+      "precision": 0.5,
+      "latency_s": 0.2187,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q52",
+      "split": "dev",
+      "type": "multi_hop",
+      "question": "Compare BERT's architecture and pre-training corpora with GPT as described in the BERT paper.",
+      "ground_truth": "BERT uses a deep bidirectional Transformer encoder (BERTBASE has L=12, H=768, A=12, 110M parameters, matching OpenAI GPT's parameter count) trained with Masked LM and Next Sentence Prediction on BooksCorpus (800M words) plus English Wikipedia (2,500M words), whereas OpenAI GPT uses a unidirectional left-to-right Transformer decoder.",
+      "relevant_sources": [
+        "bert_devlin_2018.pdf"
+      ],
+      "relevant_pages": [
+        3,
+        5
+      ],
+      "retrieved_citations": [
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 14
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 6
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 13
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 14
+        }
+      ],
+      "hit_rate": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "latency_s": 0.2101,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q53",
+      "split": "dev",
+      "type": "multi_hop",
+      "question": "How does BART unify BERT and GPT architecturally, and which combination of noising transformations performed best in Table 1?",
+      "ground_truth": "BART pairs a bidirectional encoder (like BERT) with an autoregressive left-to-right decoder (like GPT) so arbitrary noise can corrupt the encoder input. In Table 1, combining Text Infilling and Sentence Shuffling performed strongest overall (e.g., 90.8 SQuAD 1.1 F1 and 5.41 CNN/DM PPL).",
+      "relevant_sources": [
+        "bart_lewis_2019.pdf"
+      ],
+      "relevant_pages": [
+        2,
+        5
+      ],
+      "retrieved_citations": [
+        {
+          "source": "bart_lewis_2019.pdf",
+          "page": 1
+        },
+        {
+          "source": "bart_lewis_2019.pdf",
+          "page": 2
+        },
+        {
+          "source": "bart_lewis_2019.pdf",
+          "page": 2
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 6
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 0.5,
+      "recall": 0.5,
+      "precision": 0.5,
+      "latency_s": 0.18,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q54",
+      "split": "dev",
+      "type": "multi_hop",
+      "question": "In Lost in the Middle, what happens when increasing retrieved Wikipedia documents from 20 to 50 for open-domain QA, and what two mitigation strategies do the authors suggest?",
+      "ground_truth": "Using 50 documents instead of 20 improves accuracy only marginally (~1.5% for GPT-3.5-Turbo and ~1% for Claude-1.3) while increasing latency/cost; the authors suggest reranking retrieved documents to push relevant info to the start and ranked-list truncation.",
+      "relevant_sources": [
+        "lost_in_middle_liu_2023.pdf"
+      ],
+      "relevant_pages": [
+        3,
+        10
+      ],
+      "retrieved_citations": [
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 8
+        },
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 3
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 4
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 1
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 0.5,
+      "recall": 0.5,
+      "precision": 0.25,
+      "latency_s": 0.1877,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q59",
+      "split": "dev",
+      "type": "follow_up",
+      "question": "How do their decoding procedures differ at test time?",
+      "ground_truth": "RAG-Token can be plugged directly into a standard beam decoder via per-token transition probabilities, while RAG-Sequence runs beam search separately for each document and uses Thorough Decoding or Fast Decoding.",
+      "relevant_sources": [
+        "rag_lewis_2020.pdf"
+      ],
+      "relevant_pages": [
+        4
+      ],
+      "retrieved_citations": [
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 4
+        },
+        {
+          "source": "hyde_gao_2022.pdf",
+          "page": 3
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 6
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 8
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.25,
+      "latency_s": 0.1892,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q60",
+      "split": "dev",
+      "type": "follow_up",
+      "question": "How did they schedule the learning rate during training?",
+      "ground_truth": "They varied the learning rate using d_model^-0.5 * min(step_num^-0.5, step_num * warmup_steps^-1.5), increasing linearly for the first 4000 warmup_steps and decreasing proportionally to the inverse square root of step_num thereafter.",
+      "relevant_sources": [
+        "attention_vaswani_2017.pdf"
+      ],
+      "relevant_pages": [
+        7
+      ],
+      "retrieved_citations": [
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 7
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 5
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 6
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 14
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.25,
+      "latency_s": 0.1793,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q61",
+      "split": "dev",
+      "type": "follow_up",
+      "question": "What datasets and loss function did he use in it?",
+      "ground_truth": "He built it from scratch with NumPy using Softmax, Cross-Entropy loss, and backpropagation on the Iris, Digits, and Wine datasets.",
+      "relevant_sources": [
+        "about_kamalakar.txt"
+      ],
+      "relevant_pages": [],
+      "retrieved_citations": [
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 6
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 12
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 5
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 8
+        }
+      ],
+      "hit_rate": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "latency_s": 0.1946,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q62",
+      "split": "dev",
+      "type": "follow_up",
+      "question": "What warmup step count did it use?",
+      "ground_truth": "4000 warmup steps (warmup_steps = 4000).",
+      "relevant_sources": [
+        "attention_vaswani_2017.pdf"
+      ],
+      "relevant_pages": [
+        7
+      ],
+      "retrieved_citations": [
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 7
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 19
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 17
+        },
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 17
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.25,
+      "latency_s": 0.2121,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q63",
+      "split": "dev",
+      "type": "follow_up",
+      "question": "How long did it take to compute dense embeddings for those 21 million passages on 8 GPUs?",
+      "ground_truth": "Roughly 8.8 hours on 8 GPUs.",
+      "relevant_sources": [
+        "dpr_karpukhin_2020.pdf"
+      ],
+      "relevant_pages": [
+        7
+      ],
+      "retrieved_citations": [
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 7
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 2
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 2
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 3
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.25,
+      "latency_s": 0.2283,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q64",
+      "split": "dev",
+      "type": "follow_up",
+      "question": "What learning rate and epochs did they train it with?",
+      "ground_truth": "Learning rate 10^-5 using Adam, up to 40 epochs for large datasets (NQ, TriviaQA, SQuAD) and 100 epochs for small datasets (TREC, WQ).",
+      "relevant_sources": [
+        "dpr_karpukhin_2020.pdf"
+      ],
+      "relevant_pages": [
+        5
+      ],
+      "retrieved_citations": [
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 19
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 5
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 13
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 6
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 0.5,
+      "recall": 1.0,
+      "precision": 0.25,
+      "latency_s": 0.1958,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q65",
+      "split": "dev",
+      "type": "follow_up",
+      "question": "What special tokens does it use to separate sentence pairs and mark the start of a sequence?",
+      "ground_truth": "[CLS] is added in front of every sequence, and [SEP] separates sentence pairs.",
+      "relevant_sources": [
+        "bert_devlin_2018.pdf"
+      ],
+      "relevant_pages": [
+        3,
+        4
+      ],
+      "retrieved_citations": [
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 4
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 4
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 14
+        },
+        {
+          "source": "bart_lewis_2019.pdf",
+          "page": 3
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 0.5,
+      "precision": 0.5,
+      "latency_s": 0.2082,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q66",
+      "split": "dev",
+      "type": "follow_up",
+      "question": "How did it perform on CNN/DailyMail ROUGE-1, ROUGE-2, and ROUGE-L in Table 3?",
+      "ground_truth": "R1: 44.16, R2: 21.28, RL: 40.90.",
+      "relevant_sources": [
+        "bart_lewis_2019.pdf"
+      ],
+      "relevant_pages": [
+        6
+      ],
+      "retrieved_citations": [
+        {
+          "source": "bart_lewis_2019.pdf",
+          "page": 6
+        },
+        {
+          "source": "bart_lewis_2019.pdf",
+          "page": 6
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 6
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 8
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 0.2492,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q71",
+      "split": "dev",
+      "type": "unanswerable",
+      "question": "What was the Transformer model's exact BLEU score on the WMT 2014 English-to-Japanese translation task?",
+      "ground_truth": "I don't have that information in the knowledge base.",
+      "relevant_sources": [],
+      "relevant_pages": [],
+      "retrieved_citations": [
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 1
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 8
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 8
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 8
+        }
+      ],
+      "hit_rate": null,
+      "mrr": null,
+      "recall": null,
+      "precision": null,
+      "latency_s": 0.2155,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q72",
+      "split": "dev",
+      "type": "unanswerable",
+      "question": "What is Kamalakar Marthineni's current salary and home street address in Chicago?",
+      "ground_truth": "I don't have that information in the knowledge base.",
+      "relevant_sources": [],
+      "relevant_pages": [],
+      "retrieved_citations": [
+        {
+          "source": "about_kamalakar.txt",
+          "page": null
+        },
+        {
+          "source": "about_kamalakar.txt",
+          "page": null
+        },
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 5
+        },
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 1
+        }
+      ],
+      "hit_rate": null,
+      "mrr": null,
+      "recall": null,
+      "precision": null,
+      "latency_s": 0.2047,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q73",
+      "split": "dev",
+      "type": "unanswerable",
+      "question": "How many GPUs and what batch size did Lewis et al. use to train RAG on a 2024 CommonCrawl index?",
+      "ground_truth": "I don't have that information in the knowledge base.",
+      "relevant_sources": [],
+      "relevant_pages": [],
+      "retrieved_citations": [
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 19
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 17
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 17
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 1
+        }
+      ],
+      "hit_rate": null,
+      "mrr": null,
+      "recall": null,
+      "precision": null,
+      "latency_s": 0.1925,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q74",
+      "split": "dev",
+      "type": "unanswerable",
+      "question": "What benchmark accuracy did GPT-4 achieve on MMLU according to the documents?",
+      "ground_truth": "I don't have that information in the knowledge base.",
+      "relevant_sources": [],
+      "relevant_pages": [],
+      "retrieved_citations": [
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 17
+        },
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 15
+        },
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 15
+        },
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 5
+        }
+      ],
+      "hit_rate": null,
+      "mrr": null,
+      "recall": null,
+      "precision": null,
+      "latency_s": 0.223,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q75",
+      "split": "dev",
+      "type": "unanswerable",
+      "question": "What is the SQLite database password used by ChromaDB in this repository?",
+      "ground_truth": "I don't have that information in the knowledge base.",
+      "relevant_sources": [],
+      "relevant_pages": [],
+      "retrieved_citations": [
+        {
+          "source": "rag_and_langchain_faq.txt",
+          "page": null
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 7
+        },
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 1
+        },
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 17
+        }
+      ],
+      "hit_rate": null,
+      "mrr": null,
+      "recall": null,
+      "precision": null,
+      "latency_s": 0.2148,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q76",
+      "split": "dev",
+      "type": "unanswerable",
+      "question": "What Top-20 retrieval accuracy did DPR achieve on the CoQA conversational QA dataset in Table 2?",
+      "ground_truth": "I don't have that information in the knowledge base.",
+      "relevant_sources": [],
+      "relevant_pages": [],
+      "retrieved_citations": [
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 6
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 12
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 8
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 5
+        }
+      ],
+      "hit_rate": null,
+      "mrr": null,
+      "recall": null,
+      "precision": null,
+      "latency_s": 0.3682,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q77",
+      "split": "dev",
+      "type": "unanswerable",
+      "question": "What was BERTLARGE's exact accuracy on the ImageNet 1K classification benchmark in Table 1?",
+      "ground_truth": "I don't have that information in the knowledge base.",
+      "relevant_sources": [],
+      "relevant_pages": [],
+      "retrieved_citations": [
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 6
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 7
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 6
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 7
+        }
+      ],
+      "hit_rate": null,
+      "mrr": null,
+      "recall": null,
+      "precision": null,
+      "latency_s": 0.2423,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q78",
+      "split": "dev",
+      "type": "unanswerable",
+      "question": "What BLEU score did BART achieve on WMT 2014 English-to-German translation in Table 6?",
+      "ground_truth": "I don't have that information in the knowledge base.",
+      "relevant_sources": [],
+      "relevant_pages": [],
+      "retrieved_citations": [
+        {
+          "source": "bart_lewis_2019.pdf",
+          "page": 7
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 8
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 1
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 8
+        }
+      ],
+      "hit_rate": null,
+      "mrr": null,
+      "recall": null,
+      "precision": null,
+      "latency_s": 0.3492,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q79",
+      "split": "dev",
+      "type": "unanswerable",
+      "question": "What nDCG@10 score did HyDE achieve on the Hindi split of Mr.Tydi in Table 3?",
+      "ground_truth": "I don't have that information in the knowledge base.",
+      "relevant_sources": [],
+      "relevant_pages": [],
+      "retrieved_citations": [
+        {
+          "source": "hyde_gao_2022.pdf",
+          "page": 5
+        },
+        {
+          "source": "hyde_gao_2022.pdf",
+          "page": 5
+        },
+        {
+          "source": "hyde_gao_2022.pdf",
+          "page": 5
+        },
+        {
+          "source": "hyde_gao_2022.pdf",
+          "page": 6
+        }
+      ],
+      "hit_rate": null,
+      "mrr": null,
+      "recall": null,
+      "precision": null,
+      "latency_s": 0.2426,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q80",
+      "split": "dev",
+      "type": "unanswerable",
+      "question": "Who was Kamalakar Marthineni's PhD thesis advisor at Stanford University?",
+      "ground_truth": "I don't have that information in the knowledge base.",
+      "relevant_sources": [],
+      "relevant_pages": [],
+      "retrieved_citations": [
+        {
+          "source": "about_kamalakar.txt",
+          "page": null
+        },
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 11
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 10
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 14
+        }
+      ],
+      "hit_rate": null,
+      "mrr": null,
+      "recall": null,
+      "precision": null,
+      "latency_s": 0.2014,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+group,label,retriever,weights,search_type,rerank,embedding_model,top_k,chunk_size,hit_rate,mrr,recall,precision,exact_term_hit,conceptual_hit,multi_hop_recall
+retriever,BM25 only,bm25,"0.0,1.0",similarity,False,sentence-transformers/all-MiniLM-L6-v2,4,800,0.8085,0.6649,0.7447,0.2926,1.0,0.7,0.5
+retriever,Vector only,vector,"1.0,0.0",similarity,False,sentence-transformers/all-MiniLM-L6-v2,4,800,0.766,0.6152,0.7021,0.3191,1.0,0.6,0.4444
+retriever,Hybrid (0.3 Vec / 0.7 BM25),hybrid,"0.3,0.7",similarity,False,sentence-transformers/all-MiniLM-L6-v2,4,800,0.8085,0.6791,0.7447,0.2926,1.0,0.7,0.5
+retriever,Hybrid (0.5 Vec / 0.5 BM25),hybrid,"0.5,0.5",similarity,False,sentence-transformers/all-MiniLM-L6-v2,4,800,0.8085,0.6844,0.7553,0.3457,1.0,0.8,0.4444
+retriever,Hybrid (0.7 Vec / 0.3 BM25),hybrid,"0.7,0.3",similarity,False,sentence-transformers/all-MiniLM-L6-v2,4,800,0.766,0.6649,0.7021,0.3191,1.0,0.6,0.4444
+top_k,Top-K = 2,hybrid,"0.5,0.5",similarity,False,sentence-transformers/all-MiniLM-L6-v2,2,800,0.7447,0.6383,0.7128,0.4787,1.0,0.8,0.3333
+top_k,Top-K = 6,hybrid,"0.5,0.5",similarity,False,sentence-transformers/all-MiniLM-L6-v2,6,800,0.8936,0.6876,0.8404,0.2801,1.0,0.8,0.5556
+top_k,Top-K = 8,hybrid,"0.5,0.5",similarity,False,sentence-transformers/all-MiniLM-L6-v2,8,800,0.9149,0.6835,0.8511,0.2367,1.0,0.8,0.6111
+fusion_rerank,Hybrid + MMR,hybrid,"0.5,0.5",mmr,False,sentence-transformers/all-MiniLM-L6-v2,4,800,0.8298,0.6862,0.766,0.3032,1.0,0.8,0.5
+fusion_rerank,Hybrid + CrossEncoder Rerank (12->4),hybrid,"0.5,0.5",similarity,True,sentence-transformers/all-MiniLM-L6-v2,4,800,0.8936,0.7855,0.8298,0.3989,1.0,0.8,0.6111
+chunk_size,Chunk 500 (overlap 75),hybrid,"0.5,0.5",similarity,False,sentence-transformers/all-MiniLM-L6-v2,4,500,0.8723,0.734,0.8404,0.3883,1.0,0.9,0.5556
+chunk_size,Chunk 1200 (overlap 180),hybrid,"0.5,0.5",similarity,False,sentence-transformers/all-MiniLM-L6-v2,4,1200,0.8085,0.656,0.734,0.3138,1.0,0.7,0.6667
+chunk_size,Chunk 500 + CrossEncoder Rerank,hybrid,"0.5,0.5",similarity,True,sentence-transformers/all-MiniLM-L6-v2,4,500,0.8723,0.7943,0.8298,0.4149,1.0,0.8,0.6667
+embedding,BGE-Small-EN-v1.5 (Chunk 800),hybrid,"0.5,0.5",similarity,False,BAAI/bge-small-en-v1.5,4,800,0.8723,0.7021,0.7979,0.3883,1.0,0.8,0.5556

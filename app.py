@@ -59,6 +59,11 @@ with st.sidebar:
         max_value=10,
         value=TOP_K,
     )
+    use_reranker = st.checkbox(
+        "Cross-Encoder Reranker (12 → Top-K)",
+        value=True,
+        help="Retrieves 12 hybrid candidates and reranks them with ms-marco-MiniLM-L-6-v2 before answering.",
+    )
 
     st.divider()
     st.header("Knowledge Base")
@@ -144,6 +149,7 @@ if question:
                 chat_history=prior_history,
                 model_name=selected_model,
                 top_k=top_k,
+                use_reranker=use_reranker,
             )
             st.markdown(answer)
             sources_md = format_sources_markdown(docs)

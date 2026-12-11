@@ -1,0 +1,11 @@
+group,label,retriever,weights,top_k,chunk_size,hit_rate,mrr,recall,precision,exact_term_hit,conceptual_hit,multi_hop_recall
+retriever,BM25 only,bm25,"0.0,1.0",4,800,0.7778,0.6574,0.7222,0.2963,1.0,0.5,0.5
+retriever,Vector only,vector,"1.0,0.0",4,800,0.8889,0.8457,0.8148,0.4352,1.0,0.6667,0.7
+retriever,Hybrid (0.3 Vec / 0.7 BM25),hybrid,"0.3,0.7",4,800,0.7778,0.6698,0.7222,0.2963,1.0,0.5,0.5
+retriever,Hybrid (0.5 Vec / 0.5 BM25),hybrid,"0.5,0.5",4,800,0.8889,0.8457,0.8519,0.4074,1.0,0.8333,0.6
+retriever,Hybrid (0.7 Vec / 0.3 BM25),hybrid,"0.7,0.3",4,800,0.8889,0.8457,0.8148,0.4352,1.0,0.6667,0.7
+top_k,Top-K = 2,hybrid,"0.5,0.5",2,800,0.8889,0.8519,0.8519,0.6296,1.0,0.8333,0.6
+top_k,Top-K = 6,hybrid,"0.5,0.5",6,800,0.9259,0.8117,0.8889,0.321,1.0,0.8333,0.8
+top_k,Top-K = 8,hybrid,"0.5,0.5",8,800,0.9259,0.7852,0.8889,0.287,1.0,0.8333,0.8
+chunk_size,Chunk 500 (overlap 75),hybrid,"0.5,0.5",4,500,0.963,0.8056,0.9444,0.4907,1.0,1.0,0.9
+chunk_size,Chunk 1200 (overlap 180),hybrid,"0.5,0.5",4,1200,0.8889,0.7191,0.8704,0.3889,1.0,0.8333,0.9

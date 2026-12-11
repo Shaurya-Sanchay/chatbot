@@ -1,6 +1,7 @@
 """Load documents, split into chunks, embed, and store in Chroma."""
 
 import shutil
+from functools import lru_cache
 from pathlib import Path
 
 import chromadb
@@ -28,9 +29,10 @@ def _clear_chroma_cache() -> None:
         pass
 
 
-def get_embeddings() -> HuggingFaceEmbeddings:
+@lru_cache(maxsize=4)
+def get_embeddings(model_name: str = EMBEDDING_MODEL) -> HuggingFaceEmbeddings:
     """Local embedding model — free, no API key required."""
-    return HuggingFaceEmbeddings(model_name=EMBEDDING_MODEL)
+    return HuggingFaceEmbeddings(model_name=model_name)
 
 
 def load_file(path: Path) -> list[Document]:
@@ -61,22 +63,33 @@ def load_sample_documents() -> list[Document]:
     return load_documents([p for p in paths if p.is_file()])
 
 
-def split_documents(documents: list[Document]) -> list[Document]:
+def split_documents(
+    documents: list[Document],
+    chunk_size: int = CHUNK_SIZE,
+    chunk_overlap: int = CHUNK_OVERLAP,
+) -> list[Document]:
     splitter = RecursiveCharacterTextSplitter(
-        chunk_size=CHUNK_SIZE,
-        chunk_overlap=CHUNK_OVERLAP,
+        chunk_size=chunk_size,
+        chunk_overlap=chunk_overlap,
         separators=["\n\n", "\n", ". ", " ", ""],
     )
     return splitter.split_documents(documents)
 
 
-def build_vector_store(documents: list[Document]) -> Chroma:
+def build_vector_store(
+    documents: list[Document],
+    chunk_size: int = CHUNK_SIZE,
+    chunk_overlap: int = CHUNK_OVERLAP,
+    embedding_model: str = EMBEDDING_MODEL,
+) -> Chroma:
     """Create or replace the persisted Chroma index."""
     if not documents:
         raise ValueError("No documents to index. Add files to data/sample_docs or upload files.")
 
-    chunks = split_documents(documents)
-    embeddings = get_embeddings()
+    chunks = split_documents(
+        documents, chunk_size=chunk_size, chunk_overlap=chunk_overlap
+    )
+    embeddings = get_embeddings(embedding_model)
 
     _clear_chroma_cache()
     if CHROMA_DIR.exists():
@@ -119,12 +132,12 @@ def clear_knowledge_base() -> None:
         shutil.rmtree(UPLOAD_DIR)
 
 
-def get_vector_store() -> Chroma | None:
+def get_vector_store(embedding_model: str = EMBEDDING_MODEL) -> Chroma | None:
     if not CHROMA_DIR.exists():
         return None
     return Chroma(
         persist_directory=str(CHROMA_DIR),
-        embedding_function=get_embeddings(),
+        embedding_function=get_embeddings(embedding_model),
     )
 
 

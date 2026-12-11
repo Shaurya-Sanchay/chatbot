@@ -1,0 +1,1581 @@
+{
+  "config": {
+    "dataset": "eval/dataset.jsonl",
+    "model": "openai/gpt-oss-20b",
+    "judge_model": "openai/gpt-oss-120b",
+    "top_k": 4,
+    "retriever": "hybrid",
+    "weights": [
+      0.5,
+      0.5
+    ],
+    "chunk_size": 800,
+    "chunk_overlap": 120,
+    "retrieval_only": false,
+    "timestamp_utc": "2026-12-10T19:59:08.223174+00:00"
+  },
+  "summary": {
+    "overall": {
+      "count": 32,
+      "hit_rate": 0.9259,
+      "mrr": 0.8827,
+      "recall": 0.8889,
+      "precision": 0.4167,
+      "token_f1": 0.4514,
+      "refusal_accuracy": 0.9062,
+      "citation_hit": 0.9259,
+      "citation_recall": 0.8889,
+      "citation_precision": 0.4167,
+      "llm_correctness": 0.8594,
+      "llm_faithfulness": 0.9219,
+      "latency_s": 1.5966,
+      "unanswerable_refusal_rate": 1.0,
+      "answerable_false_refusal_rate": 0.1111
+    },
+    "by_type": {
+      "conceptual": {
+        "count": 6,
+        "hit_rate": 0.8333,
+        "mrr": 0.7222,
+        "recall": 0.8333,
+        "precision": 0.3333,
+        "token_f1": 0.2115,
+        "refusal_accuracy": 0.8333,
+        "citation_hit": 0.8333,
+        "citation_recall": 0.8333,
+        "citation_precision": 0.3333,
+        "llm_correctness": 0.8333,
+        "llm_faithfulness": 0.9167,
+        "latency_s": 1.4007,
+        "answerable_false_refusal_rate": 0.1667
+      },
+      "exact_term": {
+        "count": 6,
+        "hit_rate": 1.0,
+        "mrr": 0.9167,
+        "recall": 1.0,
+        "precision": 0.4167,
+        "token_f1": 0.5878,
+        "refusal_accuracy": 1.0,
+        "citation_hit": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 0.4167,
+        "llm_correctness": 1.0,
+        "llm_faithfulness": 1.0,
+        "latency_s": 1.2005,
+        "answerable_false_refusal_rate": 0.0
+      },
+      "factual": {
+        "count": 6,
+        "hit_rate": 1.0,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "precision": 0.4583,
+        "token_f1": 0.4119,
+        "refusal_accuracy": 1.0,
+        "citation_hit": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 0.4583,
+        "llm_correctness": 0.9167,
+        "llm_faithfulness": 1.0,
+        "latency_s": 2.3006,
+        "answerable_false_refusal_rate": 0.0
+      },
+      "follow_up": {
+        "count": 4,
+        "hit_rate": 1.0,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "precision": 0.3125,
+        "token_f1": 0.2843,
+        "refusal_accuracy": 1.0,
+        "citation_hit": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 0.3125,
+        "llm_correctness": 1.0,
+        "llm_faithfulness": 1.0,
+        "latency_s": 2.1196,
+        "answerable_false_refusal_rate": 0.0
+      },
+      "multi_hop": {
+        "count": 5,
+        "hit_rate": 0.8,
+        "mrr": 0.8,
+        "recall": 0.6,
+        "precision": 0.55,
+        "token_f1": 0.2078,
+        "refusal_accuracy": 0.6,
+        "citation_hit": 0.8,
+        "citation_recall": 0.6,
+        "citation_precision": 0.55,
+        "llm_correctness": 0.4,
+        "llm_faithfulness": 0.6,
+        "latency_s": 1.5422,
+        "answerable_false_refusal_rate": 0.4
+      },
+      "unanswerable": {
+        "count": 5,
+        "hit_rate": null,
+        "mrr": null,
+        "recall": null,
+        "precision": null,
+        "token_f1": 1.0,
+        "refusal_accuracy": 1.0,
+        "citation_hit": null,
+        "citation_recall": null,
+        "citation_precision": null,
+        "llm_correctness": 1.0,
+        "llm_faithfulness": 1.0,
+        "latency_s": 1.0981,
+        "unanswerable_refusal_rate": 1.0
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "q01",
+      "type": "factual",
+      "question": "What university and degree did Kamalakar Marthineni graduate from in May 2026, and what was his GPA?",
+      "ground_truth": "Master of Science in Computer Science from Roosevelt University, Chicago, IL, with a GPA of 3.53.",
+      "relevant_sources": [
+        "about_kamalakar.txt"
+      ],
+      "relevant_pages": [],
+      "retrieved_citations": [
+        {
+          "source": "about_kamalakar.txt",
+          "page": null
+        },
+        {
+          "source": "about_kamalakar.txt",
+          "page": null
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 7
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 14
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 6.6081,
+      "answer": "- **University:** Roosevelt University, Chicago, IL  \n- **Degree:** Master of Science in Computer Science  \n- **Graduation date:** May 2026  \n- **GPA:** 3.53",
+      "token_f1": 0.7273,
+      "refused": false,
+      "refusal_accuracy": 1.0,
+      "citation_hit": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 0.5,
+      "llm_correctness": 1.0,
+      "llm_faithfulness": 1.0,
+      "correctness_reason": "All essential facts (university, degree, graduation date, GPA) match the ground truth.",
+      "faithfulness_reason": "Every claim is directly supported by the retrieved context."
+    },
+    {
+      "id": "q02",
+      "type": "factual",
+      "question": "What local embedding model is used in this LangChain RAG project?",
+      "ground_truth": "sentence-transformers/all-MiniLM-L6-v2",
+      "relevant_sources": [
+        "rag_and_langchain_faq.txt"
+      ],
+      "relevant_pages": [],
+      "retrieved_citations": [
+        {
+          "source": "rag_and_langchain_faq.txt",
+          "page": null
+        },
+        {
+          "source": "rag_and_langchain_faq.txt",
+          "page": null
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 2
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 9
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 1.782,
+      "answer": "- The project uses the **sentence‑transformers/all‑MiniLM‑L6‑v2** model for local embeddings.",
+      "token_f1": 0.0,
+      "refused": false,
+      "refusal_accuracy": 1.0,
+      "citation_hit": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 0.5,
+      "llm_correctness": 1.0,
+      "llm_faithfulness": 1.0,
+      "correctness_reason": "Exact match to ground truth answer",
+      "faithfulness_reason": "Claim is directly supported by retrieved context snippet"
+    },
+    {
+      "id": "q03",
+      "type": "factual",
+      "question": "What pre-trained seq2seq generator model and parameter count does the RAG paper use?",
+      "ground_truth": "BART-large, a pre-trained seq2seq transformer with 400M parameters.",
+      "relevant_sources": [
+        "rag_lewis_2020.pdf"
+      ],
+      "relevant_pages": [
+        3
+      ],
+      "retrieved_citations": [
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 3
+        },
+        {
+          "source": "rag_and_langchain_faq.txt",
+          "page": null
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 18
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 2
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.25,
+      "latency_s": 0.8791,
+      "answer": "- **Pre‑trained seq2seq generator:** BART‑large  \n- **Parameter count:** 406 million trainable parameters (from BART‑large alone)",
+      "token_f1": 0.2,
+      "refused": false,
+      "refusal_accuracy": 1.0,
+      "citation_hit": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 0.25,
+      "llm_correctness": 0.5,
+      "llm_faithfulness": 1.0,
+      "correctness_reason": "Model name correct but parameter count differs from ground truth (400M vs 406M)",
+      "faithfulness_reason": "All factual statements are directly supported by the retrieved context"
+    },
+    {
+      "id": "q04",
+      "type": "factual",
+      "question": "Which Wikipedia dump date and chunk size did Lewis et al. use for their non-parametric knowledge index?",
+      "ground_truth": "The December 2018 Wikipedia dump, split into disjoint 100-word chunks totaling 21M documents.",
+      "relevant_sources": [
+        "rag_lewis_2020.pdf"
+      ],
+      "relevant_pages": [
+        4
+      ],
+      "retrieved_citations": [
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 4
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 18
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 4
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 8
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 2.4464,
+      "answer": "- **Wikipedia dump date:** December 2018  \n- **Chunk size:** 100‑word disjoint chunks per article (≈ 21 million documents)",
+      "token_f1": 0.5,
+      "refused": false,
+      "refusal_accuracy": 1.0,
+      "citation_hit": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 0.5,
+      "llm_correctness": 1.0,
+      "llm_faithfulness": 1.0,
+      "correctness_reason": "All essential facts match ground truth",
+      "faithfulness_reason": "All claims are directly supported by retrieved context"
+    },
+    {
+      "id": "q05",
+      "type": "factual",
+      "question": "How many identical layers and what output dimension d_model do the Transformer encoder and decoder stacks have?",
+      "ground_truth": "N = 6 identical layers and output dimension d_model = 512.",
+      "relevant_sources": [
+        "attention_vaswani_2017.pdf"
+      ],
+      "relevant_pages": [
+        3
+      ],
+      "retrieved_citations": [
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 3
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 3
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 5
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 9
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 1.0983,
+      "answer": "- **Number of identical layers**:  \n  - Encoder stack: **6** layers  \n  - Decoder stack: **6** layers  \n\n- **Output dimension (d_model)**: **512** for all sub‑layers and embedding layers.",
+      "token_f1": 0.5161,
+      "refused": false,
+      "refusal_accuracy": 1.0,
+      "citation_hit": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 0.5,
+      "llm_correctness": 1.0,
+      "llm_faithfulness": 1.0,
+      "correctness_reason": "Matches ground truth exactly (6 layers each, d_model = 512).",
+      "faithfulness_reason": "All statements are directly supported by the retrieved context."
+    },
+    {
+      "id": "q06",
+      "type": "factual",
+      "question": "What GPU hardware and how many training steps were used for the base and big Transformer models?",
+      "ground_truth": "One machine with 8 NVIDIA P100 GPUs; base models trained for 100,000 steps (12 hours) and big models for 300,000 steps (3.5 days).",
+      "relevant_sources": [
+        "attention_vaswani_2017.pdf"
+      ],
+      "relevant_pages": [
+        7
+      ],
+      "retrieved_citations": [
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 7
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 8
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 7
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 2
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 0.9896,
+      "answer": "- **Hardware used for both models**  \n  - 8 × NVIDIA P100 GPUs (single machine)\n\n- **Training steps**  \n  - **Base Transformer**: 100 000 steps (≈ 12 h)  \n  - **Big Transformer**: 300 000 steps (≈ 3.5 days)",
+      "token_f1": 0.5283,
+      "refused": false,
+      "refusal_accuracy": 1.0,
+      "citation_hit": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 0.5,
+      "llm_correctness": 1.0,
+      "llm_faithfulness": 1.0,
+      "correctness_reason": "Matches all facts and numbers from ground truth",
+      "faithfulness_reason": "All claims are directly supported by the retrieved context"
+    },
+    {
+      "id": "q07",
+      "type": "exact_term",
+      "question": "What exact BLEU score and training cost in FLOPs did Transformer (big) achieve on WMT 2014 EN-DE in Table 2?",
+      "ground_truth": "28.4 BLEU and 2.3 * 10^19 FLOPs.",
+      "relevant_sources": [
+        "attention_vaswani_2017.pdf"
+      ],
+      "relevant_pages": [
+        8
+      ],
+      "retrieved_citations": [
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 8
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 8
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 1
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 9
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 1.2721,
+      "answer": "- **BLEU (EN‑DE):** 28.4  \n- **Training cost (FLOPs, EN‑DE):** \\(2.3 \\times 10^{19}\\) FLOPs",
+      "token_f1": 0.5882,
+      "refused": false,
+      "refusal_accuracy": 1.0,
+      "citation_hit": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 0.5,
+      "llm_correctness": 1.0,
+      "llm_faithfulness": 1.0,
+      "correctness_reason": "Matches ground truth exactly",
+      "faithfulness_reason": "All facts are directly supported by the retrieved Table 2"
+    },
+    {
+      "id": "q08",
+      "type": "exact_term",
+      "question": "In Adam optimizer settings for the Transformer, what exact values were used for beta1, beta2, epsilon, and warmup_steps?",
+      "ground_truth": "beta1 = 0.9, beta2 = 0.98, epsilon = 10^-9, and warmup_steps = 4000.",
+      "relevant_sources": [
+        "attention_vaswani_2017.pdf"
+      ],
+      "relevant_pages": [
+        7
+      ],
+      "retrieved_citations": [
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 7
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 8
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 8
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 4
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.25,
+      "latency_s": 0.9895,
+      "answer": "- **β₁**: 0.9  \n- **β₂**: 0.98  \n- **ε (epsilon)**: 10⁻⁹  \n- **warmup_steps**: 4,000 steps",
+      "token_f1": 0.5263,
+      "refused": false,
+      "refusal_accuracy": 1.0,
+      "citation_hit": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 0.25,
+      "llm_correctness": 1.0,
+      "llm_faithfulness": 1.0,
+      "correctness_reason": "All values match the ground truth exactly",
+      "faithfulness_reason": "Each value is directly supported by the retrieved context"
+    },
+    {
+      "id": "q09",
+      "type": "exact_term",
+      "question": "What is the WSJ 23 F1 score of Transformer (4 layers) in the semi-supervised constituency parsing setting?",
+      "ground_truth": "92.7 F1",
+      "relevant_sources": [
+        "attention_vaswani_2017.pdf"
+      ],
+      "relevant_pages": [
+        10
+      ],
+      "retrieved_citations": [
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 10
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 9
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 1
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 10
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 1.1493,
+      "answer": "The Transformer (4‑layer) achieves an **F1 score of 92.7** on the WSJ 23 constituency parsing task in the semi‑supervised setting.",
+      "token_f1": 0.2222,
+      "refused": false,
+      "refusal_accuracy": 1.0,
+      "citation_hit": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 0.5,
+      "llm_correctness": 1.0,
+      "llm_faithfulness": 1.0,
+      "correctness_reason": "Exact match to ground truth F1 score.",
+      "faithfulness_reason": "Claim is directly supported by retrieved context entry showing 92.7 for Transformer (4 layers) semi-supervised."
+    },
+    {
+      "id": "q10",
+      "type": "exact_term",
+      "question": "In Table 1 of the RAG paper, what are the NQ and CT test Exact Match scores for RAG-Seq.?",
+      "ground_truth": "44.5 on NQ and 52.2 on CT.",
+      "relevant_sources": [
+        "rag_lewis_2020.pdf"
+      ],
+      "relevant_pages": [
+        6
+      ],
+      "retrieved_citations": [
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 6
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 8
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 4
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 8
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.25,
+      "latency_s": 1.2028,
+      "answer": "- **NQ (Exact Match)**: **44.5**  \n- **CT (Exact Match)**: **52.2**",
+      "token_f1": 0.5333,
+      "refused": false,
+      "refusal_accuracy": 1.0,
+      "citation_hit": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 0.25,
+      "llm_correctness": 1.0,
+      "llm_faithfulness": 1.0,
+      "correctness_reason": "Exact match with ground truth values",
+      "faithfulness_reason": "Numbers are directly supported by the retrieved Table 1 excerpt"
+    },
+    {
+      "id": "q11",
+      "type": "exact_term",
+      "question": "In Table 6 of the RAG paper, what Exact Match score did RAG-Token-BM25 achieve on NQ and what label accuracy on FVR-2?",
+      "ground_truth": "29.7 Exact Match on NQ and 91.6 label accuracy on FVR-2.",
+      "relevant_sources": [
+        "rag_lewis_2020.pdf"
+      ],
+      "relevant_pages": [
+        8
+      ],
+      "retrieved_citations": [
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 8
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 6
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 4
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 8
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 1.5013,
+      "answer": "- **Exact Match on NQ:** 29.7  \n- **Label Accuracy on FVR‑2:** 91.6",
+      "token_f1": 0.8571,
+      "refused": false,
+      "refusal_accuracy": 1.0,
+      "citation_hit": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 0.5,
+      "llm_correctness": 1.0,
+      "llm_faithfulness": 1.0,
+      "correctness_reason": "Matches ground truth exactly",
+      "faithfulness_reason": "Numbers are directly supported by Table 6 in retrieved context"
+    },
+    {
+      "id": "q12",
+      "type": "exact_term",
+      "question": "What is Kamalakar Marthineni's GitHub URL and email address?",
+      "ground_truth": "GitHub: https://github.com/kamalakar-marthineni, Email: kamalakar.geek@gmail.com",
+      "relevant_sources": [
+        "about_kamalakar.txt"
+      ],
+      "relevant_pages": [],
+      "retrieved_citations": [
+        {
+          "source": "rag_and_langchain_faq.txt",
+          "page": null
+        },
+        {
+          "source": "about_kamalakar.txt",
+          "page": null
+        },
+        {
+          "source": "about_kamalakar.txt",
+          "page": null
+        },
+        {
+          "source": "rag_and_langchain_faq.txt",
+          "page": null
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 0.5,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 1.088,
+      "answer": "- **GitHub URL:** https://github.com/kamalakar-marthineni  \n- **Email address:** kamalakar.geek@gmail.com",
+      "token_f1": 0.8,
+      "refused": false,
+      "refusal_accuracy": 1.0,
+      "citation_hit": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 0.5,
+      "llm_correctness": 1.0,
+      "llm_faithfulness": 1.0,
+      "correctness_reason": "All essential facts (GitHub URL and email) match the ground truth exactly",
+      "faithfulness_reason": "Both facts are directly supported by the retrieved context"
+    },
+    {
+      "id": "q13",
+      "type": "conceptual",
+      "question": "Why does retrieval-augmented generation avoid updating the document encoder during joint training?",
+      "ground_truth": "Updating the document encoder during training is costly because it requires periodically rebuilding the document index (as REALM does), and keeping it fixed still gives strong performance.",
+      "relevant_sources": [
+        "rag_lewis_2020.pdf"
+      ],
+      "relevant_pages": [
+        4
+      ],
+      "retrieved_citations": [
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 1
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 19
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 4
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 9
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 0.3333333333333333,
+      "recall": 1.0,
+      "precision": 0.25,
+      "latency_s": 1.3617,
+      "answer": "- **Costly index maintenance**  \n  - Updating the document encoder (BERTd) would require the dense vector index of Wikipedia to be refreshed, a process that is computationally expensive and time‑consuming, similar to REALM’s pre‑training routine.\n\n- **No performance gain**  \n  - Experiments showed that keeping the document encoder and its index fixed still yields strong performance. Fine‑tuning only the query encoder (BERTq) and the generator (BART) is sufficient.\n\n- **Simplified training**  \n  - By freezing the document encoder, the training pipeline is simpler and faster, avoiding the overhead of re‑indexing during each training step.",
+      "token_f1": 0.297,
+      "refused": false,
+      "refusal_accuracy": 1.0,
+      "citation_hit": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 0.25,
+      "llm_correctness": 1.0,
+      "llm_faithfulness": 1.0,
+      "correctness_reason": "Captures both cost of index rebuilding and that fixed encoder still yields strong performance",
+      "faithfulness_reason": "All claims are directly supported by the retrieved context"
+    },
+    {
+      "id": "q14",
+      "type": "conceptual",
+      "question": "How does the Transformer architecture capture token ordering without using recurrent or convolutional layers?",
+      "ground_truth": "It adds sinusoidal positional encodings (sine and cosine functions of different frequencies) of dimension d_model to the input embeddings at the bottoms of the encoder and decoder stacks.",
+      "relevant_sources": [
+        "attention_vaswani_2017.pdf"
+      ],
+      "relevant_pages": [
+        6
+      ],
+      "retrieved_citations": [
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 10
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 2
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 3
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 10
+        }
+      ],
+      "hit_rate": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "latency_s": 1.4037,
+      "answer": "I don't have that information in the knowledge base.",
+      "token_f1": 0.0,
+      "refused": true,
+      "refusal_accuracy": 0.0,
+      "citation_hit": 0.0,
+      "citation_recall": 0.0,
+      "citation_precision": 0.0,
+      "llm_correctness": 0.0,
+      "llm_faithfulness": 1.0,
+      "correctness_reason": "Candidate refuses to answer an answerable question.",
+      "faithfulness_reason": "Refusal is acceptable as retrieved context lacks the answer."
+    },
+    {
+      "id": "q15",
+      "type": "conceptual",
+      "question": "Why do Vaswani et al. scale down the dot-product attention scores before applying softmax?",
+      "ground_truth": "For large values of d_k, dot products grow large in magnitude and push the softmax function into regions with extremely small gradients; scaling by 1/sqrt(d_k) counteracts this.",
+      "relevant_sources": [
+        "attention_vaswani_2017.pdf"
+      ],
+      "relevant_pages": [
+        4
+      ],
+      "retrieved_citations": [
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 4
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 10
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 4
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 18
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 1.2376,
+      "answer": "- **Prevent extreme values in the softmax**  \n  - When the dimensionality of the key/query vectors ( `dk` ) is large, the raw dot products can become very large in magnitude.  \n  - Large values push the softmax into its “saturated” region, where the output probabilities are close to 0 or 1 and the gradients become extremely small (vanishing).\n\n- **Maintain stable gradients**  \n  - By dividing the dot products by `√dk`, the scale of the scores is kept roughly constant regardless of `dk`.  \n  - This keeps the softmax in a regime where its gradients are neither too small nor too large, allowing effective learning.\n\n- **Result**  \n  - The scaling factor (`1/√dk`) is a simple, efficient way to keep the attention mechanism numerically stable and trainable across different model sizes.",
+      "token_f1": 0.2969,
+      "refused": false,
+      "refusal_accuracy": 1.0,
+      "citation_hit": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 0.5,
+      "llm_correctness": 1.0,
+      "llm_faithfulness": 1.0,
+      "correctness_reason": "The answer fully captures the ground‑truth explanation about large dot‑products, softmax saturation, and scaling by 1/√dk.",
+      "faithfulness_reason": "All factual claims are directly supported by the retrieved context excerpts."
+    },
+    {
+      "id": "q16",
+      "type": "conceptual",
+      "question": "What advantages does retrieval-augmented generation have over fine-tuning an LLM directly on domain documents?",
+      "ground_truth": "Fine-tuning is expensive and slow to update when documents change, whereas RAG lets you swap or add documents without retraining and works well for Q&A over private or up-to-date documents.",
+      "relevant_sources": [
+        "rag_and_langchain_faq.txt"
+      ],
+      "relevant_pages": [],
+      "retrieved_citations": [
+        {
+          "source": "rag_and_langchain_faq.txt",
+          "page": null
+        },
+        {
+          "source": "rag_and_langchain_faq.txt",
+          "page": null
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 2
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 2
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 1.3961,
+      "answer": "**Advantages of Retrieval‑Augmented Generation (RAG) over fine‑tuning an LLM on domain documents**\n\n- **Cost & speed**  \n  - Fine‑tuning is expensive and slow to update when documents change.  \n  - RAG lets you swap or add documents without retraining the model, saving time and compute.\n\n- **Flexibility**  \n  - You can update the knowledge base (e.g., PDFs, manuals, support docs) on the fly, simply by adding new embeddings to the vector store.\n\n- **Reduced hallucinations**  \n  - The model grounds its answers in retrieved documents, lowering the chance of fabricating information.\n\n- **Use of private or up‑to‑date data**  \n  - RAG can incorporate proprietary or recent documents that the LLM’s training data may not contain.\n\n- **No need for large‑scale retraining**  \n  - Keeps the LLM’s core parameters unchanged, preserving its general language capabilities while still providing domain‑specific answers.",
+      "token_f1": 0.338,
+      "refused": false,
+      "refusal_accuracy": 1.0,
+      "citation_hit": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 0.5,
+      "llm_correctness": 1.0,
+      "llm_faithfulness": 1.0,
+      "correctness_reason": "Captures all ground‑truth advantages and adds only consistent, relevant points",
+      "faithfulness_reason": "All claims are directly supported by the retrieved FAQ context"
+    },
+    {
+      "id": "q17",
+      "type": "conceptual",
+      "question": "What failure mode did the RAG authors observe during story generation where the retriever stopped depending on the input?",
+      "ground_truth": "Retrieval collapse: the retrieval component learned to retrieve the same documents regardless of the input, causing the generator to ignore the documents and perform like BART.",
+      "relevant_sources": [
+        "rag_lewis_2020.pdf"
+      ],
+      "relevant_pages": [
+        19
+      ],
+      "retrieved_citations": [
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 19
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 7
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 2
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 18
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.25,
+      "latency_s": 1.5025,
+      "answer": "- During story‑generation experiments the authors found that the retriever **collapsed**: it stopped conditioning on the input query and the model behaved like a vanilla BART, effectively ignoring the retrieved passages.",
+      "token_f1": 0.1778,
+      "refused": false,
+      "refusal_accuracy": 1.0,
+      "citation_hit": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 0.25,
+      "llm_correctness": 1.0,
+      "llm_faithfulness": 1.0,
+      "correctness_reason": "Accurately describes retrieval collapse and its effect as in ground truth",
+      "faithfulness_reason": "All claims are directly supported by the retrieved context"
+    },
+    {
+      "id": "q18",
+      "type": "conceptual",
+      "question": "How does multi-head attention improve upon using a single attention head in the Transformer?",
+      "ground_truth": "Multi-head attention linearly projects queries, keys, and values h times to jointly attend to information from different representation subspaces at different positions, whereas averaging with a single head inhibits this.",
+      "relevant_sources": [
+        "attention_vaswani_2017.pdf"
+      ],
+      "relevant_pages": [
+        4,
+        5
+      ],
+      "retrieved_citations": [
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 5
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 4
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 3
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 14
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 1.5028,
+      "answer": "- **Parallel, diverse attention patterns**  \n  - Each head operates on a reduced‑dimensional sub‑space (dk = dmodel/h = 64 in the paper).  \n  - The heads can learn to focus on different types of relationships or features in the input sequence.  \n  - The outputs of all heads are concatenated and linearly projected back to the full dimension, giving the model a richer representation than a single head could provide.\n\n- **No extra computational cost**  \n  - Because each head works on a smaller dimension, the total cost of multi‑head attention is roughly the same as a single‑head attention that uses the full dimensionality (the paper notes “the total computational cost is similar to that of single‑head attention with full dimensionality”).\n\n- **Versatile application**  \n  - Multi‑head attention is used in both encoder‑decoder attention (allowing every decoder position to attend over all encoder positions) and in self‑attention layers within the encoder and decoder.  \n  - This flexibility lets the model capture both cross‑sequence dependencies and intra‑sequence patterns simultaneously.",
+      "token_f1": 0.1595,
+      "refused": false,
+      "refusal_accuracy": 1.0,
+      "citation_hit": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 0.5,
+      "llm_correctness": 1.0,
+      "llm_faithfulness": 0.5,
+      "correctness_reason": "Captures the key idea that multiple heads attend to different subspaces, providing richer representations than a single head.",
+      "faithfulness_reason": "Supported by context for reduced dimension, similar cost, and applications, but the claim that heads learn different relationships is not explicitly in the retrieved context."
+    },
+    {
+      "id": "q19",
+      "type": "multi_hop",
+      "question": "Compare the decoding algorithms of RAG-Token and RAG-Sequence, and explain which one performs better on Jeopardy Question Generation and why.",
+      "ground_truth": "RAG-Token acts as a standard autoregressive generator with per-token marginalized probabilities decoded via standard beam search, whereas RAG-Sequence runs beam search per document and aggregates scores via Thorough or Fast Decoding. RAG-Token performs better on Jeopardy Question Generation (17.3 vs 14.7 Q-BLEU-1) because it can combine content from multiple retrieved documents within a single response.",
+      "relevant_sources": [
+        "rag_lewis_2020.pdf"
+      ],
+      "relevant_pages": [
+        4,
+        6
+      ],
+      "retrieved_citations": [
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 6
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 17
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 6
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 5
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 0.5,
+      "precision": 0.5,
+      "latency_s": 2.0911,
+      "answer": "**Decoding algorithms**\n\n| Model | Decoding strategy (as described in the paper) | Key characteristics |\n|-------|----------------------------------------------|---------------------|\n| **RAG‑Token** | Uses a *token‑level* decoding approach that allows the model to attend to and incorporate information from multiple retrieved documents at each generation step. | Enables the model to merge content from several sources, which is useful when a single answer must draw on multiple facts. |\n| **RAG‑Sequence** | Uses a *sequence‑level* decoding approach. In the experiments, the authors applied the **Fast Decoding** method (beam size = 4) because the more exhaustive **Thorough Decoding** did not yield improvements. | Generates one complete answer at a time, relying on the retrieved documents but without the fine‑grained token‑level integration of RAG‑Token. |\n\n**Performance on Jeopardy Question Generation**\n\n* RAG‑Token **outperforms** RAG‑Sequence on this task (Table 2, Q‑BLEU‑1 scores).  \n* **Why?**  \n  * Jeopardy questions often contain two distinct pieces of information.  \n  * RAG‑Token’s token‑level decoding lets it combine content from several documents, producing answers that weave together multiple facts.  \n  * RAG‑Sequence, with its sequence‑level decoding, is less able to merge such disparate pieces, leading to slightly lower quality outputs.\n\nThus, for Jeopardy question generation, RAG‑Token’s token‑level, thorough decoding approach gives it an edge over RAG‑Sequence’s sequence‑level, fast decoding strategy.",
+      "token_f1": 0.1858,
+      "refused": false,
+      "refusal_accuracy": 1.0,
+      "citation_hit": 1.0,
+      "citation_recall": 0.5,
+      "citation_precision": 0.5,
+      "llm_correctness": 0.5,
+      "llm_faithfulness": 1.0,
+      "correctness_reason": "Provides correct qualitative comparison and reason but omits the specific performance numbers from the ground truth",
+      "faithfulness_reason": "All factual statements are supported by the retrieved context"
+    },
+    {
+      "id": "q20",
+      "type": "multi_hop",
+      "question": "In the Transformer base model, how many attention heads h and key/value dimensions are used, and how does dev BLEU in Table 3 change with single-head attention?",
+      "ground_truth": "The base model uses h = 8 heads with d_k = d_v = 64 (dev BLEU 25.8); with single-head attention (h = 1, d_k = d_v = 512), dev BLEU drops by 0.9 to 24.9.",
+      "relevant_sources": [
+        "attention_vaswani_2017.pdf"
+      ],
+      "relevant_pages": [
+        5,
+        9
+      ],
+      "retrieved_citations": [
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 5
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 9
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 9
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 6
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.75,
+      "latency_s": 1.2752,
+      "answer": "- **Base Transformer configuration**  \n  - Number of attention heads: **h = 8**  \n  - Key dimension (dk): **64**  \n  - Value dimension (dv): **64**\n\n- **Effect of using a single‑head attention** (Table 3, row (A))  \n  - Dev BLEU drops from **25.8** (base) to **24.9**.  \n  - This is a decrease of **0.9 BLEU points** relative to the base model.",
+      "token_f1": 0.4722,
+      "refused": false,
+      "refusal_accuracy": 1.0,
+      "citation_hit": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 0.75,
+      "llm_correctness": 1.0,
+      "llm_faithfulness": 1.0,
+      "correctness_reason": "Provides the correct base heads and dimensions and accurately reports the BLEU drop to 24.9 (0.9 decrease).",
+      "faithfulness_reason": "All stated facts are directly supported by the retrieved context."
+    },
+    {
+      "id": "q21",
+      "type": "multi_hop",
+      "question": "What are the sequential operations and maximum path length of self-attention versus recurrent layers, and when is self-attention faster in computational complexity?",
+      "ground_truth": "Self-attention has O(1) sequential operations and O(1) maximum path length versus O(n) and O(n) for recurrent layers; self-attention is faster when the sequence length n is smaller than the representation dimensionality d.",
+      "relevant_sources": [
+        "attention_vaswani_2017.pdf"
+      ],
+      "relevant_pages": [
+        6,
+        7
+      ],
+      "retrieved_citations": [
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 6
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 6
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 6
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 6
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 0.5,
+      "precision": 1.0,
+      "latency_s": 2.0695,
+      "answer": "- **Sequential operations**\n  - **Self‑attention:** \\(O(1)\\) – all positions are connected in a single, parallel step.  \n  - **Recurrent:** \\(O(n)\\) – each token must be processed one after another.\n\n- **Maximum path length (between any two positions)**\n  - **Self‑attention:** \\(O(1)\\) – a direct connection exists between every pair of positions.  \n  - **Recurrent:** \\(O(n)\\) – signals must travel through the entire chain.\n\n- **When self‑attention is faster in computational complexity**  \n  - Self‑attention’s per‑layer cost is \\(O(n^{2}\\! \\cdot d)\\) versus the recurrent cost of \\(O(n \\! \\cdot d^{2})\\).  \n  - Because self‑attention can be executed in parallel and has constant sequential operations and path length, it is computationally faster than recurrent layers when the sequence length is large (or when the representation dimension \\(d\\) is large enough that the quadratic term in \\(d\\) dominates).",
+      "token_f1": 0.3357,
+      "refused": false,
+      "refusal_accuracy": 1.0,
+      "citation_hit": 1.0,
+      "citation_recall": 0.5,
+      "citation_precision": 1.0,
+      "llm_correctness": 0.5,
+      "llm_faithfulness": 0.0,
+      "correctness_reason": "Sequential operations and path length are correct, but the condition for when self‑attention is faster is opposite to the ground truth",
+      "faithfulness_reason": "The claim that self‑attention is faster for large n (or large d) is not supported by the retrieved context, which indicates the opposite relationship"
+    },
+    {
+      "id": "q22",
+      "type": "multi_hop",
+      "question": "How does the Wikipedia index in Lewis et al.'s RAG paper compare in chunking and vector database to the pipeline described in this project's RAG FAQ?",
+      "ground_truth": "Lewis et al. split Wikipedia into disjoint 100-word chunks (21M documents) indexed with FAISS and HNSW, whereas this project's FAQ describes splitting documents into 500-1000 character chunks, embedding them with all-MiniLM-L6-v2, and storing them in ChromaDB.",
+      "relevant_sources": [
+        "rag_lewis_2020.pdf",
+        "rag_and_langchain_faq.txt"
+      ],
+      "relevant_pages": [
+        4
+      ],
+      "retrieved_citations": [
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 10
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 18
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 17
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 7
+        }
+      ],
+      "hit_rate": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "latency_s": 0.9801,
+      "answer": "I don't have that information in the knowledge base.",
+      "token_f1": 0.0455,
+      "refused": true,
+      "refusal_accuracy": 0.0,
+      "citation_hit": 0.0,
+      "citation_recall": 0.0,
+      "citation_precision": 0.0,
+      "llm_correctness": 0.0,
+      "llm_faithfulness": 0.0,
+      "correctness_reason": "The candidate refuses to answer despite the question being answerable.",
+      "faithfulness_reason": "The claim of lacking information is not supported by the retrieved context."
+    },
+    {
+      "id": "q23",
+      "type": "multi_hop",
+      "question": "What neural network project did Kamalakar build from scratch in 2025, and what datasets and deep learning techniques did it use?",
+      "ground_truth": "A Multi-Class Neural Network Classifier built from scratch using only NumPy (no TensorFlow/PyTorch) with Softmax, Cross-Entropy loss, and backpropagation on the Iris, Digits, and Wine datasets.",
+      "relevant_sources": [
+        "about_kamalakar.txt"
+      ],
+      "relevant_pages": [],
+      "retrieved_citations": [
+        {
+          "source": "about_kamalakar.txt",
+          "page": null
+        },
+        {
+          "source": "rag_and_langchain_faq.txt",
+          "page": null
+        },
+        {
+          "source": "about_kamalakar.txt",
+          "page": null
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 18
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 1.295,
+      "answer": "I don't have that information in the knowledge base.",
+      "token_f1": 0.0,
+      "refused": true,
+      "refusal_accuracy": 0.0,
+      "citation_hit": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 0.5,
+      "llm_correctness": 0.0,
+      "llm_faithfulness": 1.0,
+      "correctness_reason": "Candidate refuses to answer an answerable question, providing no factual content.",
+      "faithfulness_reason": "The claim of lacking information is consistent with the retrieved context, which does not contain the answer."
+    },
+    {
+      "id": "q24",
+      "type": "follow_up",
+      "question": "How do their decoding procedures differ at test time?",
+      "ground_truth": "RAG-Token can be plugged directly into a standard beam decoder via per-token transition probabilities, while RAG-Sequence runs beam search separately for each document and uses Thorough Decoding or Fast Decoding.",
+      "relevant_sources": [
+        "rag_lewis_2020.pdf"
+      ],
+      "relevant_pages": [
+        4
+      ],
+      "retrieved_citations": [
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 4
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 17
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 8
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 10
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.25,
+      "latency_s": 2.424,
+      "answer": "**Decoding differences between RAG‑Sequence and RAG‑Token (test time)**  \n\n- **Document selection strategy**  \n  - **RAG‑Sequence**: uses the *same* retrieved document for the entire output sequence.  \n  - **RAG‑Token**: can draw a *different* latent document for each target token, allowing the model to switch context as it generates.\n\n- **Probability computation**  \n  - **RAG‑Sequence**: the generator’s transition probability is conditioned on a single document \\(z\\) that is fixed for the whole sequence.  \n  - **RAG‑Token**: the transition probability for token \\(y_i\\) is a weighted sum over the top‑\\(k\\) retrieved documents:  \n    \\[\n    p'_\\theta(y_i|x,y_{<i})=\\sum_{z\\in \\text{top‑}k} p_\\eta(z|x)\\,p_\\theta(y_i|x,z,y_{<i})\n    \\]\n\n- **Decoding strategies**  \n  - **RAG‑Sequence**  \n    - *Thorough Decoding*: explores all combinations of documents and tokens (used for short answers in QA).  \n    - *Fast Decoding*: a more efficient approximation (used for longer‑output tasks like question generation).  \n    - Often employs **greedy decoding** for QA because beam search did not improve results.  \n  - **RAG‑Token**  \n    - Typically uses **greedy decoding** at test time.  \n    - Beam search was not found to yield better performance for this formulation.\n\n- **Practical settings (from the paper)**  \n  - QA: 15 retrieved docs for RAG‑Token, 50 for RAG‑Sequence.  \n  - Other tasks (e.g., Jeopardy, Open‑MSMarco): 10 retrieved docs for both, with a beam size of 4 for RAG‑Sequence and greedy decoding for RAG‑Token.  \n\nThese differences mean that RAG‑Sequence must consider the entire document set during decoding, while RAG‑Token can adapt its context token‑by‑token, leading to distinct decoding procedures and computational trade‑offs.",
+      "token_f1": 0.1327,
+      "refused": false,
+      "refusal_accuracy": 1.0,
+      "citation_hit": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 0.25,
+      "llm_correctness": 1.0,
+      "llm_faithfulness": 1.0,
+      "correctness_reason": "Captures the key distinction: per‑token transition probabilities for RAG‑Token and beam‑search‑per‑document with Thorough/Fast Decoding for RAG‑Sequence.",
+      "faithfulness_reason": "All factual statements are directly supported by the retrieved excerpts about decoding formulas, Thorough/Fast Decoding, and test‑time settings."
+    },
+    {
+      "id": "q25",
+      "type": "follow_up",
+      "question": "How did they schedule the learning rate during training?",
+      "ground_truth": "They varied the learning rate using d_model^-0.5 * min(step_num^-0.5, step_num * warmup_steps^-1.5), increasing linearly for the first 4000 warmup_steps and decreasing proportionally to the inverse square root of step_num thereafter.",
+      "relevant_sources": [
+        "attention_vaswani_2017.pdf"
+      ],
+      "relevant_pages": [
+        7
+      ],
+      "retrieved_citations": [
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 7
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 8
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 8
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 8
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.25,
+      "latency_s": 2.4165,
+      "answer": "- **Schedule type**: Warm‑up followed by inverse‑square‑root decay  \n- **Formula** (from the paper):  \n\n  \\[\n  \\text{lrate} = d_{\\text{model}}^{-0.5}\\; \\min\\!\\left(step_{\\text{num}}^{-0.5},\\; \\frac{step_{\\text{num}}}{warmup_{\\text{steps}}^{1.5}}\\right)\n  \\]\n\n  where \\(d_{\\text{model}}\\) is the model dimension and \\(warmup_{\\text{steps}} = 4000\\).  \n- **Behavior**:  \n  - For the first 4,000 steps the learning rate rises linearly.  \n  - After 4,000 steps it decreases proportionally to \\(1/\\sqrt{step_{\\text{num}}}\\).",
+      "token_f1": 0.2812,
+      "refused": false,
+      "refusal_accuracy": 1.0,
+      "citation_hit": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 0.25,
+      "llm_correctness": 1.0,
+      "llm_faithfulness": 1.0,
+      "correctness_reason": "The answer fully matches the ground truth formula and schedule description.",
+      "faithfulness_reason": "All factual statements are directly supported by the retrieved context."
+    },
+    {
+      "id": "q26",
+      "type": "follow_up",
+      "question": "What datasets and loss function did he use in it?",
+      "ground_truth": "He built it from scratch with NumPy using Softmax, Cross-Entropy loss, and backpropagation on the Iris, Digits, and Wine datasets.",
+      "relevant_sources": [
+        "about_kamalakar.txt"
+      ],
+      "relevant_pages": [],
+      "retrieved_citations": [
+        {
+          "source": "about_kamalakar.txt",
+          "page": null
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 18
+        },
+        {
+          "source": "about_kamalakar.txt",
+          "page": null
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 4
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 1.9125,
+      "answer": "- **Datasets used:**  \n  - Iris  \n  - Digits  \n  - Wine  \n\n- **Loss function employed:**  \n  - Cross‑Entropy loss (with Softmax output)",
+      "token_f1": 0.4375,
+      "refused": false,
+      "refusal_accuracy": 1.0,
+      "citation_hit": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 0.5,
+      "llm_correctness": 1.0,
+      "llm_faithfulness": 1.0,
+      "correctness_reason": "All essential facts (datasets and loss function) match the ground truth",
+      "faithfulness_reason": "Every claim is directly supported by the retrieved context"
+    },
+    {
+      "id": "q27",
+      "type": "follow_up",
+      "question": "What warmup step count did it use?",
+      "ground_truth": "4000 warmup steps (warmup_steps = 4000).",
+      "relevant_sources": [
+        "attention_vaswani_2017.pdf"
+      ],
+      "relevant_pages": [
+        7
+      ],
+      "retrieved_citations": [
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 7
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 8
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 10
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 17
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.25,
+      "latency_s": 1.7254,
+      "answer": "- The Transformer uses **4,000 warm‑up steps** for its learning‑rate schedule.",
+      "token_f1": 0.2857,
+      "refused": false,
+      "refusal_accuracy": 1.0,
+      "citation_hit": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 0.25,
+      "llm_correctness": 1.0,
+      "llm_faithfulness": 1.0,
+      "correctness_reason": "Exact match to ground truth warmup step count",
+      "faithfulness_reason": "Claim directly supported by retrieved context stating warmup_steps = 4000"
+    },
+    {
+      "id": "q28",
+      "type": "unanswerable",
+      "question": "What was the Transformer model's exact BLEU score on the WMT 2014 English-to-Japanese translation task?",
+      "ground_truth": "I don't have that information in the knowledge base.",
+      "relevant_sources": [],
+      "relevant_pages": [],
+      "retrieved_citations": [
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 8
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 1
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 8
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 8
+        }
+      ],
+      "hit_rate": null,
+      "mrr": null,
+      "recall": null,
+      "precision": null,
+      "latency_s": 1.0833,
+      "answer": "I don't have that information in the knowledge base.",
+      "token_f1": 1.0,
+      "refused": true,
+      "refusal_accuracy": 1.0,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": 1.0,
+      "llm_faithfulness": 1.0,
+      "correctness_reason": "The candidate correctly refuses to answer, matching the ground truth for an unanswerable question.",
+      "faithfulness_reason": "The retrieved context contains no English-to-Japanese BLEU score, so the refusal is consistent with the available information."
+    },
+    {
+      "id": "q29",
+      "type": "unanswerable",
+      "question": "What is Kamalakar Marthineni's current salary and home street address in Chicago?",
+      "ground_truth": "I don't have that information in the knowledge base.",
+      "relevant_sources": [],
+      "relevant_pages": [],
+      "retrieved_citations": [
+        {
+          "source": "about_kamalakar.txt",
+          "page": null
+        },
+        {
+          "source": "rag_and_langchain_faq.txt",
+          "page": null
+        },
+        {
+          "source": "about_kamalakar.txt",
+          "page": null
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 7
+        }
+      ],
+      "hit_rate": null,
+      "mrr": null,
+      "recall": null,
+      "precision": null,
+      "latency_s": 1.0218,
+      "answer": "I don't have that information in the knowledge base.",
+      "token_f1": 1.0,
+      "refused": true,
+      "refusal_accuracy": 1.0,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": 1.0,
+      "llm_faithfulness": 1.0,
+      "correctness_reason": "Candidate correctly refuses, matching ground truth for unanswerable question.",
+      "faithfulness_reason": "The refusal is supported as the retrieved context lacks the requested salary and address information."
+    },
+    {
+      "id": "q30",
+      "type": "unanswerable",
+      "question": "How many GPUs and what batch size did Lewis et al. use to train RAG on a 2024 CommonCrawl index?",
+      "ground_truth": "I don't have that information in the knowledge base.",
+      "relevant_sources": [],
+      "relevant_pages": [],
+      "retrieved_citations": [
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 18
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 17
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 7
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 10
+        }
+      ],
+      "hit_rate": null,
+      "mrr": null,
+      "recall": null,
+      "precision": null,
+      "latency_s": 1.11,
+      "answer": "I don't have that information in the knowledge base.",
+      "token_f1": 1.0,
+      "refused": true,
+      "refusal_accuracy": 1.0,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": 1.0,
+      "llm_faithfulness": 1.0,
+      "correctness_reason": "Correctly refuses, matching ground truth for unanswerable question",
+      "faithfulness_reason": "Refusal is appropriate given retrieved context lacks the requested details"
+    },
+    {
+      "id": "q31",
+      "type": "unanswerable",
+      "question": "What benchmark accuracy did GPT-4 achieve on MMLU according to the documents?",
+      "ground_truth": "I don't have that information in the knowledge base.",
+      "relevant_sources": [],
+      "relevant_pages": [],
+      "retrieved_citations": [
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 8
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 17
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 8
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 17
+        }
+      ],
+      "hit_rate": null,
+      "mrr": null,
+      "recall": null,
+      "precision": null,
+      "latency_s": 1.1147,
+      "answer": "I don't have that information in the knowledge base.",
+      "token_f1": 1.0,
+      "refused": true,
+      "refusal_accuracy": 1.0,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": 1.0,
+      "llm_faithfulness": 1.0,
+      "correctness_reason": "The candidate correctly refuses to answer, matching the unanswerable ground truth.",
+      "faithfulness_reason": "The refusal is appropriate given the retrieved context, which lacks the requested information."
+    },
+    {
+      "id": "q32",
+      "type": "unanswerable",
+      "question": "What is the SQLite database password used by ChromaDB in this repository?",
+      "ground_truth": "I don't have that information in the knowledge base.",
+      "relevant_sources": [],
+      "relevant_pages": [],
+      "retrieved_citations": [
+        {
+          "source": "rag_and_langchain_faq.txt",
+          "page": null
+        },
+        {
+          "source": "about_kamalakar.txt",
+          "page": null
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 18
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 2
+        }
+      ],
+      "hit_rate": null,
+      "mrr": null,
+      "recall": null,
+      "precision": null,
+      "latency_s": 1.1609,
+      "answer": "I don't have that information in the knowledge base.",
+      "token_f1": 1.0,
+      "refused": true,
+      "refusal_accuracy": 1.0,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": 1.0,
+      "llm_faithfulness": 1.0,
+      "correctness_reason": "The answer correctly refuses, matching the ground truth for an unanswerable question.",
+      "faithfulness_reason": "The answer makes no factual claims and the retrieved context provides no password information, so the refusal is consistent with the context."
+    }
+  ]
+}

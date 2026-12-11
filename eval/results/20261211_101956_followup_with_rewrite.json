@@ -1,0 +1,654 @@
+{
+  "config": {
+    "dataset": "eval/dataset.jsonl",
+    "dataset_sha256": "06cf0b03db9bab93",
+    "split": "all",
+    "git_commit": "195103b",
+    "git_dirty": true,
+    "kb_chunk_count": 760,
+    "model": "openai/gpt-oss-20b",
+    "judge_model": null,
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "top_k": 4,
+    "retriever": "hybrid",
+    "weights": [
+      0.5,
+      0.5
+    ],
+    "search_type": "similarity",
+    "use_reranker": false,
+    "rerank_candidate_k": null,
+    "chunk_size": 800,
+    "chunk_overlap": 120,
+    "retrieval_only": true,
+    "repeats": 1,
+    "timestamp_utc": "2026-12-11T04:49:56.852196+00:00"
+  },
+  "summary": {
+    "overall": {
+      "count": 12,
+      "hit_rate": 1.0,
+      "mrr": 0.9444,
+      "recall": 0.9583,
+      "precision": 0.375,
+      "token_f1": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "latency_s": 1.0858,
+      "ci_95": {
+        "hit_rate": [
+          1.0,
+          1.0
+        ],
+        "mrr": [
+          0.8333,
+          1.0
+        ],
+        "recall": [
+          0.875,
+          1.0
+        ]
+      },
+      "p50_latency_s": 0.9156,
+      "p95_latency_s": 1.9424
+    },
+    "by_type": {
+      "follow_up": {
+        "count": 12,
+        "hit_rate": 1.0,
+        "mrr": 0.9444,
+        "recall": 0.9583,
+        "precision": 0.375,
+        "token_f1": null,
+        "refusal_accuracy": null,
+        "citation_hit": null,
+        "citation_recall": null,
+        "citation_precision": null,
+        "llm_correctness": null,
+        "llm_faithfulness": null,
+        "latency_s": 1.0858,
+        "p50_latency_s": 0.9156,
+        "p95_latency_s": 1.9424
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "q59",
+      "split": "dev",
+      "type": "follow_up",
+      "question": "How do their decoding procedures differ at test time?",
+      "ground_truth": "RAG-Token can be plugged directly into a standard beam decoder via per-token transition probabilities, while RAG-Sequence runs beam search separately for each document and uses Thorough Decoding or Fast Decoding.",
+      "relevant_sources": [
+        "rag_lewis_2020.pdf"
+      ],
+      "relevant_pages": [
+        4
+      ],
+      "retrieved_citations": [
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 4
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 8
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 2
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 17
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.25,
+      "latency_s": 2.8918,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q60",
+      "split": "dev",
+      "type": "follow_up",
+      "question": "How did they schedule the learning rate during training?",
+      "ground_truth": "They varied the learning rate using d_model^-0.5 * min(step_num^-0.5, step_num * warmup_steps^-1.5), increasing linearly for the first 4000 warmup_steps and decreasing proportionally to the inverse square root of step_num thereafter.",
+      "relevant_sources": [
+        "attention_vaswani_2017.pdf"
+      ],
+      "relevant_pages": [
+        7
+      ],
+      "retrieved_citations": [
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 14
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 8
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 7
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 8
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 0.3333333333333333,
+      "recall": 1.0,
+      "precision": 0.25,
+      "latency_s": 1.1657,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q61",
+      "split": "dev",
+      "type": "follow_up",
+      "question": "What datasets and loss function did he use in it?",
+      "ground_truth": "He built it from scratch with NumPy using Softmax, Cross-Entropy loss, and backpropagation on the Iris, Digits, and Wine datasets.",
+      "relevant_sources": [
+        "about_kamalakar.txt"
+      ],
+      "relevant_pages": [],
+      "retrieved_citations": [
+        {
+          "source": "about_kamalakar.txt",
+          "page": null
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 4
+        },
+        {
+          "source": "about_kamalakar.txt",
+          "page": null
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 4
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 0.7495,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q62",
+      "split": "dev",
+      "type": "follow_up",
+      "question": "What warmup step count did it use?",
+      "ground_truth": "4000 warmup steps (warmup_steps = 4000).",
+      "relevant_sources": [
+        "attention_vaswani_2017.pdf"
+      ],
+      "relevant_pages": [
+        7
+      ],
+      "retrieved_citations": [
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 7
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 8
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 19
+        },
+        {
+          "source": "bart_lewis_2019.pdf",
+          "page": 7
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.25,
+      "latency_s": 0.9705,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q63",
+      "split": "dev",
+      "type": "follow_up",
+      "question": "How long did it take to compute dense embeddings for those 21 million passages on 8 GPUs?",
+      "ground_truth": "Roughly 8.8 hours on 8 GPUs.",
+      "relevant_sources": [
+        "dpr_karpukhin_2020.pdf"
+      ],
+      "relevant_pages": [
+        7
+      ],
+      "retrieved_citations": [
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 7
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 2
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 19
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 2
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.25,
+      "latency_s": 0.9422,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q64",
+      "split": "dev",
+      "type": "follow_up",
+      "question": "What learning rate and epochs did they train it with?",
+      "ground_truth": "Learning rate 10^-5 using Adam, up to 40 epochs for large datasets (NQ, TriviaQA, SQuAD) and 100 epochs for small datasets (TREC, WQ).",
+      "relevant_sources": [
+        "dpr_karpukhin_2020.pdf"
+      ],
+      "relevant_pages": [
+        5
+      ],
+      "retrieved_citations": [
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 5
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 6
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 13
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 3
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.25,
+      "latency_s": 0.887,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q65",
+      "split": "dev",
+      "type": "follow_up",
+      "question": "What special tokens does it use to separate sentence pairs and mark the start of a sequence?",
+      "ground_truth": "[CLS] is added in front of every sequence, and [SEP] separates sentence pairs.",
+      "relevant_sources": [
+        "bert_devlin_2018.pdf"
+      ],
+      "relevant_pages": [
+        3,
+        4
+      ],
+      "retrieved_citations": [
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 4
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 4
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 13
+        },
+        {
+          "source": "bart_lewis_2019.pdf",
+          "page": 3
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 0.5,
+      "precision": 0.5,
+      "latency_s": 0.8472,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q66",
+      "split": "dev",
+      "type": "follow_up",
+      "question": "How did it perform on CNN/DailyMail ROUGE-1, ROUGE-2, and ROUGE-L in Table 3?",
+      "ground_truth": "R1: 44.16, R2: 21.28, RL: 40.90.",
+      "relevant_sources": [
+        "bart_lewis_2019.pdf"
+      ],
+      "relevant_pages": [
+        6
+      ],
+      "retrieved_citations": [
+        {
+          "source": "bart_lewis_2019.pdf",
+          "page": 6
+        },
+        {
+          "source": "bart_lewis_2019.pdf",
+          "page": 6
+        },
+        {
+          "source": "bart_lewis_2019.pdf",
+          "page": 8
+        },
+        {
+          "source": "bart_lewis_2019.pdf",
+          "page": 6
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.75,
+      "latency_s": 0.9552,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q67",
+      "split": "test",
+      "type": "follow_up",
+      "question": "Which two models had the extended context lengths tested in that paper, and what were their token limits?",
+      "ground_truth": "GPT-3.5-Turbo (16K, vs 4K base) and Claude-1.3 (100K, vs 8K base).",
+      "relevant_sources": [
+        "lost_in_middle_liu_2023.pdf"
+      ],
+      "relevant_pages": [
+        5
+      ],
+      "retrieved_citations": [
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 5
+        },
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 9
+        },
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 4
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 1
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.25,
+      "latency_s": 0.8073,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q68",
+      "split": "test",
+      "type": "follow_up",
+      "question": "How many test queries did they evaluate on TriviaQA-unfiltered?",
+      "ground_truth": "11,313 test queries.",
+      "relevant_sources": [
+        "self_rag_asai_2023.pdf"
+      ],
+      "relevant_pages": [
+        7
+      ],
+      "retrieved_citations": [
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 7
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 4
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 10
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 20
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.25,
+      "latency_s": 1.0669,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q69",
+      "split": "test",
+      "type": "follow_up",
+      "question": "How did it compare against BM25 on Scifact nDCG@10 in Table 2?",
+      "ground_truth": "HyDE achieved 69.1 nDCG@10 on Scifact compared to 67.9 for BM25.",
+      "relevant_sources": [
+        "hyde_gao_2022.pdf"
+      ],
+      "relevant_pages": [
+        5
+      ],
+      "retrieved_citations": [
+        {
+          "source": "hyde_gao_2022.pdf",
+          "page": 5
+        },
+        {
+          "source": "hyde_gao_2022.pdf",
+          "page": 5
+        },
+        {
+          "source": "hyde_gao_2022.pdf",
+          "page": 6
+        },
+        {
+          "source": "hyde_gao_2022.pdf",
+          "page": 5
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.75,
+      "latency_s": 0.857,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q70",
+      "split": "test",
+      "type": "follow_up",
+      "question": "Which datasets did he compare against Linear Regression in that 2022-2023 capstone?",
+      "ground_truth": "He used 10,000+ cricket match records and compared Linear Regression, Random Forest, and Decision Trees.",
+      "relevant_sources": [
+        "about_kamalakar.txt"
+      ],
+      "relevant_pages": [],
+      "retrieved_citations": [
+        {
+          "source": "about_kamalakar.txt",
+          "page": null
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 6
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 8
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 10
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.25,
+      "latency_s": 0.8889,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    }
+  ]
+}

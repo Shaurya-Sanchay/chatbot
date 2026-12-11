@@ -1,0 +1,1491 @@
+{
+  "config": {
+    "dataset": "eval/dataset.jsonl",
+    "dataset_sha256": "3967a4658307a66b",
+    "split": "test",
+    "git_commit": "195103b",
+    "git_dirty": true,
+    "kb_chunk_count": 760,
+    "model": "openai/gpt-oss-20b",
+    "judge_model": null,
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "top_k": 4,
+    "retriever": "hybrid",
+    "weights": [
+      0.5,
+      0.5
+    ],
+    "search_type": "similarity",
+    "use_reranker": true,
+    "rerank_candidate_k": 12,
+    "chunk_size": 800,
+    "chunk_overlap": 120,
+    "retrieval_only": true,
+    "repeats": 1,
+    "timestamp_utc": "2026-12-11T05:34:05.012490+00:00"
+  },
+  "summary": {
+    "overall": {
+      "count": 28,
+      "hit_rate": 0.8696,
+      "mrr": 0.7645,
+      "recall": 0.8043,
+      "precision": 0.413,
+      "token_f1": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "latency_s": 0.7262,
+      "ci_95": {
+        "hit_rate": [
+          0.7391,
+          1.0
+        ],
+        "mrr": [
+          0.5978,
+          0.913
+        ],
+        "recall": [
+          0.6522,
+          0.9348
+        ]
+      },
+      "p50_latency_s": 0.4712,
+      "p95_latency_s": 2.0038
+    },
+    "by_type": {
+      "conceptual": {
+        "count": 5,
+        "hit_rate": 1.0,
+        "mrr": 0.75,
+        "recall": 0.9,
+        "precision": 0.4,
+        "token_f1": null,
+        "refusal_accuracy": null,
+        "citation_hit": null,
+        "citation_recall": null,
+        "citation_precision": null,
+        "llm_correctness": null,
+        "llm_faithfulness": null,
+        "latency_s": 0.306,
+        "p50_latency_s": 0.32,
+        "p95_latency_s": 0.3863
+      },
+      "exact_term": {
+        "count": 5,
+        "hit_rate": 0.8,
+        "mrr": 0.8,
+        "recall": 0.8,
+        "precision": 0.45,
+        "token_f1": null,
+        "refusal_accuracy": null,
+        "citation_hit": null,
+        "citation_recall": null,
+        "citation_precision": null,
+        "llm_correctness": null,
+        "llm_faithfulness": null,
+        "latency_s": 0.404,
+        "p50_latency_s": 0.3863,
+        "p95_latency_s": 0.5295
+      },
+      "factual": {
+        "count": 5,
+        "hit_rate": 1.0,
+        "mrr": 0.9,
+        "recall": 0.9,
+        "precision": 0.5,
+        "token_f1": null,
+        "refusal_accuracy": null,
+        "citation_hit": null,
+        "citation_recall": null,
+        "citation_precision": null,
+        "llm_correctness": null,
+        "llm_faithfulness": null,
+        "latency_s": 0.8174,
+        "p50_latency_s": 0.2379,
+        "p95_latency_s": 2.5908
+      },
+      "follow_up": {
+        "count": 4,
+        "hit_rate": 0.75,
+        "mrr": 0.75,
+        "recall": 0.75,
+        "precision": 0.25,
+        "token_f1": null,
+        "refusal_accuracy": null,
+        "citation_hit": null,
+        "citation_recall": null,
+        "citation_precision": null,
+        "llm_correctness": null,
+        "llm_faithfulness": null,
+        "latency_s": 0.9381,
+        "p50_latency_s": 0.6335,
+        "p95_latency_s": 1.8127
+      },
+      "multi_hop": {
+        "count": 4,
+        "hit_rate": 0.75,
+        "mrr": 0.5833,
+        "recall": 0.625,
+        "precision": 0.4375,
+        "token_f1": null,
+        "refusal_accuracy": null,
+        "citation_hit": null,
+        "citation_recall": null,
+        "citation_precision": null,
+        "llm_correctness": null,
+        "llm_faithfulness": null,
+        "latency_s": 1.4789,
+        "p50_latency_s": 1.4055,
+        "p95_latency_s": 1.9237
+      },
+      "unanswerable": {
+        "count": 5,
+        "hit_rate": null,
+        "mrr": null,
+        "recall": null,
+        "precision": null,
+        "token_f1": null,
+        "refusal_accuracy": null,
+        "citation_hit": null,
+        "citation_recall": null,
+        "citation_precision": null,
+        "llm_correctness": null,
+        "llm_faithfulness": null,
+        "latency_s": 0.6056,
+        "p50_latency_s": 0.5361,
+        "p95_latency_s": 0.9005
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "q11",
+      "split": "test",
+      "type": "factual",
+      "question": "What retrieval and generation models are paired in HyDE's zero-shot dense retrieval illustration?",
+      "ground_truth": "An instruction-following LM (such as InstructGPT / GPT-3) paired with an unsupervised contrastive encoder (such as Contriever or mContriever).",
+      "relevant_sources": [
+        "hyde_gao_2022.pdf"
+      ],
+      "relevant_pages": [
+        1,
+        2
+      ],
+      "retrieved_citations": [
+        {
+          "source": "hyde_gao_2022.pdf",
+          "page": 3
+        },
+        {
+          "source": "hyde_gao_2022.pdf",
+          "page": 1
+        },
+        {
+          "source": "hyde_gao_2022.pdf",
+          "page": 1
+        },
+        {
+          "source": "hyde_gao_2022.pdf",
+          "page": 3
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 0.5,
+      "recall": 0.5,
+      "precision": 0.5,
+      "latency_s": 3.175,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q12",
+      "split": "test",
+      "type": "factual",
+      "question": "What data format is used for keys and values in the Lost in the Middle synthetic key-value retrieval task?",
+      "ground_truth": "128-bit UUIDs.",
+      "relevant_sources": [
+        "lost_in_middle_liu_2023.pdf"
+      ],
+      "relevant_pages": [
+        6
+      ],
+      "retrieved_citations": [
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 6
+        },
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 2
+        },
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 6
+        },
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 2
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 0.2169,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q13",
+      "split": "test",
+      "type": "factual",
+      "question": "What are the four types of reflection tokens used in SELF-RAG?",
+      "ground_truth": "Retrieve, ISREL, ISSUP, and ISUSE.",
+      "relevant_sources": [
+        "self_rag_asai_2023.pdf"
+      ],
+      "relevant_pages": [
+        4
+      ],
+      "retrieved_citations": [
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 4
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 2
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 10
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 4
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 0.2033,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q14",
+      "split": "test",
+      "type": "factual",
+      "question": "What AWS certification and programming languages are listed in Kamalakar Marthineni's profile?",
+      "ground_truth": "AWS Academy Cloud Developing certification, and Python and SQL.",
+      "relevant_sources": [
+        "about_kamalakar.txt"
+      ],
+      "relevant_pages": [],
+      "retrieved_citations": [
+        {
+          "source": "about_kamalakar.txt",
+          "page": null
+        },
+        {
+          "source": "about_kamalakar.txt",
+          "page": null
+        },
+        {
+          "source": "about_kamalakar.txt",
+          "page": null
+        },
+        {
+          "source": "hyde_gao_2022.pdf",
+          "page": 7
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.75,
+      "latency_s": 0.2379,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q15",
+      "split": "test",
+      "type": "factual",
+      "question": "How many rare-entity queries are in the PopQA long-tail subset used by SELF-RAG, and what is the monthly Wikipedia page-view threshold?",
+      "ground_truth": "1,399 rare entity queries whose monthly Wikipedia page views are less than 100.",
+      "relevant_sources": [
+        "self_rag_asai_2023.pdf"
+      ],
+      "relevant_pages": [
+        7
+      ],
+      "retrieved_citations": [
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 7
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 20
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 20
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 5
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.25,
+      "latency_s": 0.2539,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q26",
+      "split": "test",
+      "type": "exact_term",
+      "question": "In Table 3 of the BART paper, what ROUGE-1, ROUGE-2, and ROUGE-L scores did BART achieve on XSum?",
+      "ground_truth": "R1: 45.14, R2: 22.27, RL: 37.25.",
+      "relevant_sources": [
+        "bart_lewis_2019.pdf"
+      ],
+      "relevant_pages": [
+        6
+      ],
+      "retrieved_citations": [
+        {
+          "source": "bart_lewis_2019.pdf",
+          "page": 7
+        },
+        {
+          "source": "bart_lewis_2019.pdf",
+          "page": 8
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 6
+        },
+        {
+          "source": "bart_lewis_2019.pdf",
+          "page": 7
+        }
+      ],
+      "hit_rate": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "latency_s": 0.4117,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q27",
+      "split": "test",
+      "type": "exact_term",
+      "question": "In Table 6 of the BART paper, what BLEU score did Tuned BART achieve on WMT'16 RO-EN?",
+      "ground_truth": "37.96 BLEU.",
+      "relevant_sources": [
+        "bart_lewis_2019.pdf"
+      ],
+      "relevant_pages": [
+        7
+      ],
+      "retrieved_citations": [
+        {
+          "source": "bart_lewis_2019.pdf",
+          "page": 7
+        },
+        {
+          "source": "bart_lewis_2019.pdf",
+          "page": 7
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 8
+        },
+        {
+          "source": "bart_lewis_2019.pdf",
+          "page": 1
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 0.5589,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q28",
+      "split": "test",
+      "type": "exact_term",
+      "question": "In Table 1 of HyDE, what MAP and nDCG@10 scores did HyDE achieve on DL19 and DL20?",
+      "ground_truth": "DL19: 41.8 MAP and 61.3 nDCG@10; DL20: 38.2 MAP and 57.9 nDCG@10.",
+      "relevant_sources": [
+        "hyde_gao_2022.pdf"
+      ],
+      "relevant_pages": [
+        5
+      ],
+      "retrieved_citations": [
+        {
+          "source": "hyde_gao_2022.pdf",
+          "page": 5
+        },
+        {
+          "source": "hyde_gao_2022.pdf",
+          "page": 5
+        },
+        {
+          "source": "hyde_gao_2022.pdf",
+          "page": 6
+        },
+        {
+          "source": "hyde_gao_2022.pdf",
+          "page": 5
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.75,
+      "latency_s": 0.348,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q29",
+      "split": "test",
+      "type": "exact_term",
+      "question": "In Table 3 of HyDE, what MRR@100 scores did HyDE achieve on Mr.Tydi for Swahili, Korean, Japanese, and Bengali?",
+      "ground_truth": "Swahili: 41.7, Korean: 30.6, Japanese: 30.7, Bengali: 41.3.",
+      "relevant_sources": [
+        "hyde_gao_2022.pdf"
+      ],
+      "relevant_pages": [
+        6
+      ],
+      "retrieved_citations": [
+        {
+          "source": "hyde_gao_2022.pdf",
+          "page": 6
+        },
+        {
+          "source": "hyde_gao_2022.pdf",
+          "page": 5
+        },
+        {
+          "source": "hyde_gao_2022.pdf",
+          "page": 6
+        },
+        {
+          "source": "hyde_gao_2022.pdf",
+          "page": 4
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 0.3863,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q30",
+      "split": "test",
+      "type": "exact_term",
+      "question": "In Figure 3(a) of SELF-RAG, what happened to ASQA EM when removing the Critic C during training (No Critic C)?",
+      "ground_truth": "ASQA EM dropped from 32.1 (SELF-RAG 50k) to 18.1.",
+      "relevant_sources": [
+        "self_rag_asai_2023.pdf"
+      ],
+      "relevant_pages": [
+        9
+      ],
+      "retrieved_citations": [
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 9
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 9
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 18
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 1
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 0.3152,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q41",
+      "split": "test",
+      "type": "conceptual",
+      "question": "What evidence shows that instruction fine-tuning itself is not the cause of the lost-in-the-middle U-shaped curve?",
+      "ground_truth": "Comparing base MPT-30B (before instruction fine-tuning) with MPT-30B-Instruct shows that both models exhibit the same U-shaped performance curve.",
+      "relevant_sources": [
+        "lost_in_middle_liu_2023.pdf"
+      ],
+      "relevant_pages": [
+        9
+      ],
+      "retrieved_citations": [
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 9
+        },
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 9
+        },
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 9
+        },
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 2
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.75,
+      "latency_s": 0.3986,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q42",
+      "split": "test",
+      "type": "conceptual",
+      "question": "Why do encoder-decoder models like Flan-T5-XXL and Flan-UL2 avoid positional degradation on shorter contexts in Liu et al.'s experiments?",
+      "ground_truth": "When evaluated on sequences shorter than their encoder's training-time maximum sequence length (512 and 2048 tokens), they are relatively robust to changes in the position of relevant information.",
+      "relevant_sources": [
+        "lost_in_middle_liu_2023.pdf"
+      ],
+      "relevant_pages": [
+        8
+      ],
+      "retrieved_citations": [
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 7
+        },
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 7
+        },
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 7
+        },
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 8
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 0.25,
+      "recall": 1.0,
+      "precision": 0.25,
+      "latency_s": 0.337,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q43",
+      "split": "test",
+      "type": "conceptual",
+      "question": "How does BART's Text Infilling objective differ from SpanBERT's masking scheme?",
+      "ground_truth": "BART samples span lengths from a Poisson distribution (lambda=3) and replaces each entire span with a single [MASK] token, teaching the model to predict how many tokens are missing, whereas SpanBERT uses a clamped geometric distribution and replaces each span with [MASK] tokens of the exact same length.",
+      "relevant_sources": [
+        "bart_lewis_2019.pdf"
+      ],
+      "relevant_pages": [
+        3
+      ],
+      "retrieved_citations": [
+        {
+          "source": "bart_lewis_2019.pdf",
+          "page": 1
+        },
+        {
+          "source": "bart_lewis_2019.pdf",
+          "page": 3
+        },
+        {
+          "source": "bart_lewis_2019.pdf",
+          "page": 7
+        },
+        {
+          "source": "bart_lewis_2019.pdf",
+          "page": 2
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 0.5,
+      "recall": 1.0,
+      "precision": 0.25,
+      "latency_s": 0.32,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q44",
+      "split": "test",
+      "type": "conceptual",
+      "question": "How does SELF-RAG avoid training separate reward models via PPO when learning to critique its own outputs?",
+      "ground_truth": "It computes critique offline using a critic model and inserts reflection tokens directly into the training corpus, allowing the generator LM to be trained with a standard language modeling objective.",
+      "relevant_sources": [
+        "self_rag_asai_2023.pdf"
+      ],
+      "relevant_pages": [
+        6
+      ],
+      "retrieved_citations": [
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 6
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 1
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 6
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 3
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 0.2331,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q45",
+      "split": "test",
+      "type": "conceptual",
+      "question": "Why is adding a soft weighting parameter for ISSUP useful during SELF-RAG inference, and what trade-off does a larger weight introduce?",
+      "ground_truth": "Adjusting reflection token weights allows controlling output behavior at inference without retraining; a larger weight on ISSUP improves citation precision/support but lowers MAUVE fluency because longer, more fluent generations tend to contain less-supported claims.",
+      "relevant_sources": [
+        "self_rag_asai_2023.pdf"
+      ],
+      "relevant_pages": [
+        6,
+        10
+      ],
+      "retrieved_citations": [
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 6
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 9
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 9
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 9
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 0.5,
+      "precision": 0.25,
+      "latency_s": 0.2415,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q55",
+      "split": "test",
+      "type": "multi_hop",
+      "question": "How does HyDE compute the final query embedding from N sampled hypothetical documents, and how does it outperform BM25 on DL19 nDCG@10?",
+      "ground_truth": "HyDE encodes N sampled hypothetical documents (and optionally the query itself) with the contrastive encoder and averages their embedding vectors; on DL19, HyDE achieves 61.3 nDCG@10 compared to 50.6 for BM25.",
+      "relevant_sources": [
+        "hyde_gao_2022.pdf"
+      ],
+      "relevant_pages": [
+        4,
+        5
+      ],
+      "retrieved_citations": [
+        {
+          "source": "hyde_gao_2022.pdf",
+          "page": 4
+        },
+        {
+          "source": "hyde_gao_2022.pdf",
+          "page": 5
+        },
+        {
+          "source": "hyde_gao_2022.pdf",
+          "page": 1
+        },
+        {
+          "source": "hyde_gao_2022.pdf",
+          "page": 5
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.75,
+      "latency_s": 1.9828,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q56",
+      "split": "test",
+      "type": "multi_hop",
+      "question": "During SELF-RAG inference, which reflection tokens determine whether to retrieve, whether a passage is helpful, and whether a response is grounded, and how does disabling retrieval affect PopQA accuracy?",
+      "ground_truth": "Retrieve decides whether to retrieve, ISREL scores passage relevance, and ISSUP checks whether claims are supported; disabling retrieval drops PopQA accuracy from 45.5 to 24.7.",
+      "relevant_sources": [
+        "self_rag_asai_2023.pdf"
+      ],
+      "relevant_pages": [
+        4,
+        9
+      ],
+      "retrieved_citations": [
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 1
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 1
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 4
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 2
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 0.3333333333333333,
+      "recall": 0.5,
+      "precision": 0.25,
+      "latency_s": 1.5885,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q57",
+      "split": "test",
+      "type": "multi_hop",
+      "question": "Compare the Wikipedia preprocessing in DPR (2020) and Lewis et al.'s RAG (2020) in terms of dump date, passage length, and total passage count.",
+      "ground_truth": "Both use the December 2018 English Wikipedia dump split into disjoint 100-word passages: DPR reports 21,015,324 passages (Dec. 20, 2018 dump, prepending title + [SEP]), and Lewis et al.'s RAG paper follows DPR/ORQA using ~21M 100-word chunks from the Dec 2018 dump.",
+      "relevant_sources": [
+        "dpr_karpukhin_2020.pdf",
+        "rag_lewis_2020.pdf"
+      ],
+      "relevant_pages": [
+        4
+      ],
+      "retrieved_citations": [
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 9
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 20
+        },
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 14
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 2
+        }
+      ],
+      "hit_rate": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "latency_s": 1.2225,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q58",
+      "split": "test",
+      "type": "multi_hop",
+      "question": "What batch size, epochs, and learning rates were used to fine-tune BERT on GLUE, and how did BERTLARGE compare to OpenAI GPT on average GLUE test score?",
+      "ground_truth": "BERT was fine-tuned with batch size 32 for 3 epochs choosing learning rates from {5e-5, 4e-5, 3e-5, 2e-5}; BERTLARGE achieved 82.1 average GLUE score vs. 75.1 for OpenAI GPT.",
+      "relevant_sources": [
+        "bert_devlin_2018.pdf"
+      ],
+      "relevant_pages": [
+        6
+      ],
+      "retrieved_citations": [
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 6
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 14
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 6
+        },
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 6
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.75,
+      "latency_s": 1.1217,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q67",
+      "split": "test",
+      "type": "follow_up",
+      "question": "Which two models had the extended context lengths tested in that paper, and what were their token limits?",
+      "ground_truth": "GPT-3.5-Turbo (16K, vs 4K base) and Claude-1.3 (100K, vs 8K base).",
+      "relevant_sources": [
+        "lost_in_middle_liu_2023.pdf"
+      ],
+      "relevant_pages": [
+        5
+      ],
+      "retrieved_citations": [
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 5
+        },
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 2
+        },
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 4
+        },
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 2
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.25,
+      "latency_s": 2.0151,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q68",
+      "split": "test",
+      "type": "follow_up",
+      "question": "How many test queries did they evaluate on TriviaQA-unfiltered?",
+      "ground_truth": "11,313 test queries.",
+      "relevant_sources": [
+        "self_rag_asai_2023.pdf"
+      ],
+      "relevant_pages": [
+        7
+      ],
+      "retrieved_citations": [
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 7
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 7
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 20
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 18
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "latency_s": 0.6661,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q69",
+      "split": "test",
+      "type": "follow_up",
+      "question": "How did it compare against BM25 on Scifact nDCG@10 in Table 2?",
+      "ground_truth": "HyDE achieved 69.1 nDCG@10 on Scifact compared to 67.9 for BM25.",
+      "relevant_sources": [
+        "hyde_gao_2022.pdf"
+      ],
+      "relevant_pages": [
+        5
+      ],
+      "retrieved_citations": [
+        {
+          "source": "hyde_gao_2022.pdf",
+          "page": 5
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 5
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 12
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 7
+        }
+      ],
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "precision": 0.25,
+      "latency_s": 0.6009,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q70",
+      "split": "test",
+      "type": "follow_up",
+      "question": "Which datasets did he compare against Linear Regression in that 2022-2023 capstone?",
+      "ground_truth": "He used 10,000+ cricket match records and compared Linear Regression, Random Forest, and Decision Trees.",
+      "relevant_sources": [
+        "about_kamalakar.txt"
+      ],
+      "relevant_pages": [],
+      "retrieved_citations": [
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 18
+        },
+        {
+          "source": "bart_lewis_2019.pdf",
+          "page": 7
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 18
+        },
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 11
+        }
+      ],
+      "hit_rate": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "latency_s": 0.4702,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q81",
+      "split": "test",
+      "type": "unanswerable",
+      "question": "What multi-document QA accuracy did Llama-3-70B achieve at the 10th document position in Lost in the Middle?",
+      "ground_truth": "I don't have that information in the knowledge base.",
+      "relevant_sources": [],
+      "relevant_pages": [],
+      "retrieved_citations": [
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 16
+        },
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 15
+        },
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 16
+        },
+        {
+          "source": "lost_in_middle_liu_2023.pdf",
+          "page": 9
+        }
+      ],
+      "hit_rate": null,
+      "mrr": null,
+      "recall": null,
+      "precision": null,
+      "latency_s": 0.5447,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q82",
+      "split": "test",
+      "type": "unanswerable",
+      "question": "What exact score did SELF-RAG achieve on the HumanEval Python coding benchmark in Table 2?",
+      "ground_truth": "I don't have that information in the knowledge base.",
+      "relevant_sources": [],
+      "relevant_pages": [],
+      "retrieved_citations": [
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 20
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 8
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 19
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 10
+        }
+      ],
+      "hit_rate": null,
+      "mrr": null,
+      "recall": null,
+      "precision": null,
+      "latency_s": 0.4722,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q83",
+      "split": "test",
+      "type": "unanswerable",
+      "question": "What was the exact vocabulary size of the Transformer's WMT 2014 English-to-Russian dataset?",
+      "ground_truth": "I don't have that information in the knowledge base.",
+      "relevant_sources": [],
+      "relevant_pages": [],
+      "retrieved_citations": [
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 7
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 7
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 1
+        },
+        {
+          "source": "attention_vaswani_2017.pdf",
+          "page": 8
+        }
+      ],
+      "hit_rate": null,
+      "mrr": null,
+      "recall": null,
+      "precision": null,
+      "latency_s": 0.4855,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q84",
+      "split": "test",
+      "type": "unanswerable",
+      "question": "What exact temperature and top_p parameters did Lewis et al. use in their BART-large RAG-Sequence beam decoder?",
+      "ground_truth": "I don't have that information in the knowledge base.",
+      "relevant_sources": [],
+      "relevant_pages": [],
+      "retrieved_citations": [
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 18
+        },
+        {
+          "source": "self_rag_asai_2023.pdf",
+          "page": 1
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 4
+        },
+        {
+          "source": "rag_lewis_2020.pdf",
+          "page": 17
+        }
+      ],
+      "hit_rate": null,
+      "mrr": null,
+      "recall": null,
+      "precision": null,
+      "latency_s": 0.9895,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    },
+    {
+      "id": "q85",
+      "split": "test",
+      "type": "unanswerable",
+      "question": "How many hours did it take to train DPR on the 2023 Wikipedia dump using TPU v4 pods?",
+      "ground_truth": "I don't have that information in the knowledge base.",
+      "relevant_sources": [],
+      "relevant_pages": [],
+      "retrieved_citations": [
+        {
+          "source": "bert_devlin_2018.pdf",
+          "page": 13
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 5
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 6
+        },
+        {
+          "source": "dpr_karpukhin_2020.pdf",
+          "page": 4
+        }
+      ],
+      "hit_rate": null,
+      "mrr": null,
+      "recall": null,
+      "precision": null,
+      "latency_s": 0.5361,
+      "retries": 0,
+      "answer": null,
+      "token_f1": null,
+      "refused": null,
+      "refusal_accuracy": null,
+      "citation_hit": null,
+      "citation_recall": null,
+      "citation_precision": null,
+      "llm_correctness": null,
+      "llm_faithfulness": null,
+      "correctness_reason": null,
+      "faithfulness_reason": null
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "label": "BM25 only",
+    "hit_rate": 0.7826,
+    "hit_ci_95": [
+      0.6087,
+      0.9565
+    ],
+    "mrr": 0.7283,
+    "recall": 0.6957,
+    "precision": 0.3261
+  },
+  {
+    "label": "Vector only",
+    "hit_rate": 0.8261,
+    "hit_ci_95": [
+      0.6522,
+      0.9565
+    ],
+    "mrr": 0.6848,
+    "recall": 0.7609,
+    "precision": 0.3587
+  },
+  {
+    "label": "Hybrid (0.5/0.5)",
+    "hit_rate": 0.913,
+    "hit_ci_95": [
+      0.7826,
+      1.0
+    ],
+    "mrr": 0.8152,
+    "recall": 0.8261,
+    "precision": 0.3804
+  },
+  {
+    "label": "Hybrid + MMR",
+    "hit_rate": 0.8261,
+    "hit_ci_95": [
+      0.6522,
+      0.9565
+    ],
+    "mrr": 0.6775,
+    "recall": 0.7609,
+    "precision": 0.3804
+  },
+  {
+    "label": "Hybrid + Rerank (12->4)",
+    "hit_rate": 0.8696,
+    "hit_ci_95": [
+      0.7391,
+      1.0
+    ],
+    "mrr": 0.7645,
+    "recall": 0.8043,
+    "precision": 0.413
+  },
+  {
+    "label": "Chunk 500 (overlap 75)",
+    "hit_rate": 0.913,
+    "hit_ci_95": [
+      0.7826,
+      1.0
+    ],
+    "mrr": 0.7065,
+    "recall": 0.8696,
+    "precision": 0.3696
+  },
+  {
+    "label": "Chunk 500 + Rerank",
+    "hit_rate": 0.9565,
+    "hit_ci_95": [
+      0.8696,
+      1.0
+    ],
+    "mrr": 0.8696,
+    "recall": 0.913,
+    "precision": 0.4565
+  },
+  {
+    "label": "BGE-Small-EN-v1.5 (800)",
+    "hit_rate": 0.913,
+    "hit_ci_95": [
+      0.7826,
+      1.0
+    ],
+    "mrr": 0.8696,
+    "recall": 0.8261,
+    "precision": 0.4022
+  }
+]

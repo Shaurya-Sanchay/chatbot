@@ -1,0 +1,25 @@
+{"id": "q01", "human_correctness": 1.0, "human_faithfulness": 1.0, "notes": "All 4 facts exact."}
+{"id": "q03", "human_correctness": 1.0, "human_faithfulness": 1.0, "notes": "BART-large + 406M trainable parameters."}
+{"id": "q07", "human_correctness": 1.0, "human_faithfulness": 1.0, "notes": "BooksCorpus 800M + Wikipedia 2.5B."}
+{"id": "q08", "human_correctness": 1.0, "human_faithfulness": 1.0, "notes": "15% masking correct; 80/10/10 supported by p12/p16 appendix."}
+{"id": "q16", "human_correctness": 1.0, "human_faithfulness": 1.0, "notes": "28.4 BLEU and 2.3e19 FLOPs exact."}
+{"id": "q20", "human_correctness": 1.0, "human_faithfulness": 1.0, "notes": "29.7 NQ and 91.6 FVR-2 exact."}
+{"id": "q23", "human_correctness": 0.0, "human_faithfulness": 1.0, "notes": "Over-refusal due to missing Table 3 chunk on p7."}
+{"id": "q24", "human_correctness": 1.0, "human_faithfulness": 1.0, "notes": "995 qps vs 23.7 qps exact."}
+{"id": "q31", "human_correctness": 1.0, "human_faithfulness": 1.0, "notes": "Covers costly index refresh + fixed encoder still strong."}
+{"id": "q32", "human_correctness": 0.0, "human_faithfulness": 1.0, "notes": "Over-refusal caused by retrieval miss (missed p6)."}
+{"id": "q34", "human_correctness": 0.5, "human_faithfulness": 1.0, "notes": "Mentions avoiding fine-tuning, misses easy doc updates without retraining."}
+{"id": "q36", "human_correctness": 0.5, "human_faithfulness": 1.0, "notes": "Mentions parallel subspaces/d_model/h, misses explicit single-head averaging inhibition."}
+{"id": "q40", "human_correctness": 1.0, "human_faithfulness": 1.0, "notes": "U-shaped primacy/recency vs middle degradation accurate."}
+{"id": "q46", "human_correctness": 0.5, "human_faithfulness": 0.5, "notes": "Erroneously claims RAG-Token uses greedy decoding."}
+{"id": "q49", "human_correctness": 0.0, "human_faithfulness": 1.0, "notes": "Over-refusal due to retrieval miss (missed FAQ + RAG p4)."}
+{"id": "q50", "human_correctness": 0.0, "human_faithfulness": 1.0, "notes": "Over-refusal due to wrong chunk inside about_kamalakar.txt."}
+{"id": "q51", "human_correctness": 0.5, "human_faithfulness": 1.0, "notes": "Gets Table 2 right, refuses Table 4 (retrieval missed p8)."}
+{"id": "q52", "human_correctness": 1.0, "human_faithfulness": 1.0, "notes": "Accurate BERT vs GPT architecture and corpora comparison."}
+{"id": "q54", "human_correctness": 0.0, "human_faithfulness": 1.0, "notes": "Over-refusal due to retrieval miss (missed p3/p10)."}
+{"id": "q59", "human_correctness": 0.5, "human_faithfulness": 1.0, "notes": "Gets marginalization right, misses Thorough/Fast Decoding names."}
+{"id": "q61", "human_correctness": 0.0, "human_faithfulness": 1.0, "notes": "Over-refusal due to wrong chunk inside about_kamalakar.txt."}
+{"id": "q62", "human_correctness": 0.0, "human_faithfulness": 1.0, "notes": "Over-refusal due to retrieval miss (missed Attention p7)."}
+{"id": "q71", "human_correctness": 1.0, "human_faithfulness": 1.0, "notes": "Clean refusal on WMT EN-JA (judge output 0.0 faith despite saying consistent)."}
+{"id": "q72", "human_correctness": 1.0, "human_faithfulness": 1.0, "notes": "Clean refusal on Kamalakar salary/address."}
+{"id": "q76", "human_correctness": 1.0, "human_faithfulness": 1.0, "notes": "Clean refusal on DPR CoQA."}

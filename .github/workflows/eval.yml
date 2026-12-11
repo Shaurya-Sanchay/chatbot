@@ -1,0 +1,54 @@
+name: RAG Retrieval Benchmark
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  retrieval-eval:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Cache HuggingFace models
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: ${{ runner.os }}-hf-${{ hashFiles('src/config.py') }}
+          restore-keys: |
+            ${{ runner.os }}-hf-
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Build sample knowledge base
+        run: python build_kb.py
+
+      - name: Run deterministic retrieval benchmark with gate
+        run: >
+          python eval/run_eval.py
+          --split all
+          --retrieval-only
+          --no-rewrite
+          --types factual,exact_term,conceptual,multi_hop
+          --min-hit-rate 0.80
+          --tag ci
+
+      - name: Upload evaluation results artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: retrieval-eval-results
+          path: eval/results/*_ci.json
