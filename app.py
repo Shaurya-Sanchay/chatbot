@@ -60,8 +60,8 @@ with st.sidebar:
         value=TOP_K,
     )
     use_reranker = st.checkbox(
-        "Cross-Encoder Reranker (12 → Top-K)",
-        value=True,
+        "Cross-Encoder Reranker (12 → Top-K, experimental)",
+        value=False,
         help="Retrieves 12 hybrid candidates and reranks them with ms-marco-MiniLM-L-6-v2 before answering.",
     )
 

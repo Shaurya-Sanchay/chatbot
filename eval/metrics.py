@@ -285,6 +285,17 @@ def percentile(values: list[float], pct: float) -> float | None:
     return s[f] + (s[c] - s[f]) * (k - f)
 
 
+def wilson_ci(successes: int, n: int, z: float = 1.959964) -> tuple[float, float] | None:
+    """Compute Wilson score 95% confidence interval for a binomial proportion."""
+    if n <= 0:
+        return None
+    p = successes / n
+    denom = 1.0 + (z * z) / n
+    center = (p + (z * z) / (2.0 * n)) / denom
+    half = (z * math.sqrt((p * (1.0 - p) + (z * z) / (4.0 * n)) / n)) / denom
+    return round(max(0.0, center - half), 4), round(min(1.0, center + half), 4)
+
+
 def bootstrap_ci(
     values: list[float],
     n_boot: int = 1000,
@@ -305,6 +316,43 @@ def bootstrap_ci(
     lo_idx = max(0, int(alpha * n_boot))
     hi_idx = min(n_boot - 1, int((1.0 - alpha) * n_boot))
     return round(means[lo_idx], 4), round(means[hi_idx], 4)
+
+
+def paired_comparison(
+    values_a: list[float],
+    values_b: list[float],
+    n_boot: int = 2000,
+    seed: int = 42,
+) -> dict[str, float | tuple[float, float] | None]:
+    """Compare two paired metric lists via mean delta, paired bootstrap 95% CI, and exact McNemar p-value (for binary)."""
+    if len(values_a) != len(values_b) or not values_a:
+        raise ValueError("Paired value lists must be non-empty and equal length.")
+    deltas = [b - a for a, b in zip(values_a, values_b)]
+    mean_delta = sum(deltas) / len(deltas)
+    delta_ci = bootstrap_ci(deltas, n_boot=n_boot, seed=seed)
+
+    is_binary = all(v in (0.0, 1.0) for v in values_a + values_b)
+    mcnemar_p: float | None = None
+    b_wins = sum(1 for a, b in zip(values_a, values_b) if b > a)
+    a_wins = sum(1 for a, b in zip(values_a, values_b) if a > b)
+    if is_binary:
+        discordant = b_wins + a_wins
+        if discordant == 0:
+            mcnemar_p = 1.0
+        else:
+            k = min(b_wins, a_wins)
+            tail = sum(math.comb(discordant, i) for i in range(k + 1)) * (0.5**discordant)
+            mcnemar_p = min(1.0, 2.0 * tail)
+    return {
+        "n": float(len(deltas)),
+        "mean_a": round(sum(values_a) / len(values_a), 4),
+        "mean_b": round(sum(values_b) / len(values_b), 4),
+        "delta": round(mean_delta, 4),
+        "delta_ci_95": delta_ci,
+        "a_only_wins": float(a_wins),
+        "b_only_wins": float(b_wins),
+        "mcnemar_p": round(mcnemar_p, 4) if mcnemar_p is not None else None,
+    }
 
 
 def compute_agreement(human_labels: list[float], judge_labels: list[float]) -> dict[str, float]:

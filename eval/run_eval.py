@@ -33,6 +33,7 @@ from eval.metrics import (  # noqa: E402
     get_judge_llm,
     judge_answer,
     percentile,
+    wilson_ci,
 )
 from src.config import CHUNK_OVERLAP, CHUNK_SIZE, DEFAULT_GROQ_MODEL, EMBEDDING_MODEL, TOP_K  # noqa: E402
 from src.ingest import (  # noqa: E402
@@ -128,6 +129,7 @@ def aggregate_metrics(results: list[dict[str, Any]], compute_cis: bool = True) -
         "latency_s",
     ]
     ci_keys = {"hit_rate", "mrr", "recall", "llm_correctness", "llm_faithfulness", "refusal_accuracy"}
+    proportion_keys = {"hit_rate", "refusal_accuracy"}
 
     def summarize(items: list[dict[str, Any]], with_ci: bool) -> dict[str, Any]:
         summary: dict[str, Any] = {"count": len(items)}
@@ -136,7 +138,10 @@ def aggregate_metrics(results: list[dict[str, Any]], compute_cis: bool = True) -
             vals = [float(it[key]) for it in items if it.get(key) is not None]
             summary[key] = round(_mean(vals), 4) if vals else None
             if with_ci and key in ci_keys and len(vals) >= 2:
-                ci_pair = bootstrap_ci(vals)
+                if key in proportion_keys and all(v in (0.0, 1.0) for v in vals):
+                    ci_pair = wilson_ci(int(sum(vals)), len(vals))
+                else:
+                    ci_pair = bootstrap_ci(vals)
                 if ci_pair is not None:
                     cis[key] = [ci_pair[0], ci_pair[1]]
         if with_ci and cis:

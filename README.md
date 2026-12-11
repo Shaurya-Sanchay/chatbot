@@ -114,17 +114,18 @@ chatbot/
 ├── build_kb.py            # CLI script to index sample documents into chroma_db/
 ├── requirements.txt       # Python dependencies (LangChain, ChromaDB, rank_bm25, Groq, Streamlit)
 ├── AGENTS.md              # Workspace guardrails (Python 3.12 venv, secret protection, active model IDs)
+├── SOURCES.md             # Provenance and arXiv IDs for all 10 documents in data/sample_docs/
 ├── .env.example           # Environment variable template
 ├── data/
 │   ├── sample_docs/       # Default sample knowledge base (8 ML/RAG PDFs + 2 TXT docs; 760 chunks)
 │   └── uploaded/          # Runtime directory for user-uploaded files (gitignored)
 ├── eval/
 │   ├── dataset.jsonl      # 85-question stratified dev/test benchmark (57 dev / 28 test)
-│   ├── metrics.py         # Retrieval, token-F1, refusal, bootstrap CIs, p50/p95 latency, LLM judge
+│   ├── metrics.py         # Retrieval, token-F1, refusal, Wilson/bootstrap CIs, paired tests, p50/p95, judge
 │   ├── run_eval.py        # CLI evaluation runner (imports src/rag_chain.py directly; CI gate)
 │   ├── run_ablations.py   # Dev retrieval ablation sweep (retrievers, Top-K, MMR, reranker, BGE, chunks)
 │   ├── plot_results.py    # Generates summary charts into eval/charts/
-│   ├── human_labels.jsonl # 25 hand-labeled answers for human-vs-judge agreement audit
+│   ├── reference_labels.jsonl # 25 audited reference labels for judge agreement check
 │   ├── FAILURES.md        # Detailed error taxonomy across over-refusals, chunk splits, and judge slips
 │   ├── charts/            # Benchmark PNG visualizations
 │   └── results/           # Saved JSON/CSV evaluation runs (with git SHA, dataset hash, 95% CIs)
@@ -144,7 +145,7 @@ chatbot/
 
 ## Evaluation & Ablation Benchmark
 
-The [`eval/`](eval/) suite benchmarks both the **retriever** and the **end-to-end RAG pipeline** directly via `src/rag_chain.py` over **85 hand-verified questions** ([`eval/dataset.jsonl`](eval/dataset.jsonl)) across **10 documents** (8 ML/RAG arXiv PDFs + 2 project TXT docs = **134 pages / 760 chunks** at default `800 / 120` chunking), stratified into **`dev` (57)** for configuration analysis and held-out **`test` (28)**:
+The [`eval/`](eval/) suite benchmarks both the **retriever** and the **end-to-end RAG pipeline** directly via `src/rag_chain.py` over **85 audited questions** ([`eval/dataset.jsonl`](eval/dataset.jsonl)) across **10 documents** (listed in [`SOURCES.md`](SOURCES.md): 8 ML/RAG arXiv PDFs + 2 project TXT docs = **134 pages / 760 chunks** at default `800 / 120` chunking), stratified into **`dev` (57)** for configuration analysis and held-out **`test` (28)**:
 
 | Category | Total | `dev` | `test` | Purpose |
 | :--- | :---: | :---: | :---: | :--- |
@@ -187,12 +188,13 @@ The [`eval/`](eval/) suite benchmarks both the **retriever** and the **end-to-en
 
 ### Key Findings
 
-1. **Cross-Encoder Reranking (`ms-marco-MiniLM-L-6-v2`, `12 → 4`) delivered the largest retrieval lift on the 760-chunk `dev` set:** `Hit@4` rose from `80.9% → 89.4%` (+8.5 pts), `MRR` rose from `0.684 → 0.786`, and `Multi-Hop Recall` rose from `44.4% → 61.1%`. Combining **`Chunk 500 + Rerank`** reached **`95.7%` Hit@4 (`MRR 0.870`, `Recall@4 91.3%`)** on held-out `test`.
-2. **Retrieval-only metrics can mislead chunk-size selection:** On `dev` (`57` questions, `qwen/qwen3.8-27b` judge), `Chunk 500` improved `Hit@4` (`83.0% → 89.4%`) yet **reduced end-to-end correctness (`83.3% → 80.7%`)** because 500-char chunks split tables (`q16`, `q20`) across boundaries, dropping `exact_term` correctness from `90.0%` to `70.0%`. Keeping `Chunk 800` + Cross-Encoder Reranking preserves intact tables while improving retrieval.
-3. **Query rewriting is essential for conversational follow-ups:** On all 12 `follow_up` queries, enabling `condense_question()` lifted retrieval `Hit@4` from **`75.0% → 100.0%`** (+25.0 pts) and `MRR` from **`0.667 → 0.944`**.
-4. **Why `EnsembleRetriever` weights barely shift rankings:** LangChain's `EnsembleRetriever` fuses lists using **Reciprocal Rank Fusion (RRF)** (`weight / (rank + c)`), so rank order dominates over raw cosine/BM25 scores; `0.5 / 0.5` remains the best balanced default (`dev` Conceptual Hit `80.0%` vs. `60.0%` Vector-only and `70.0%` BM25-only).
-5. **Latency vs. faithfulness across Groq models:** On the 32-question baseline comparison, `openai/gpt-oss-20b` was **~5.3x faster** (`1.60s` vs. `8.53s` avg) with slightly higher correctness (`85.9%` vs. `84.4%`), while `openai/gpt-oss-120b` achieved higher faithfulness (`93.8%` vs. `92.2%`, and `80.0%` vs. `60.0%` on multi-hop).
-6. **Over-refusals stem from retrieval misses, not prompt conservatism:** Every false refusal on `dev` (`14.9%` at `Chunk 800`) occurred when the relevant chunk was absent from top-4 (`eval/FAILURES.md`).
+1. **Reranker evidence is promising on `dev` but mixed on held-out `test` retrieval:** Adding `cross-encoder/ms-marco-MiniLM-L-6-v2` (`12 → 4`) improved `dev` Hit@4 (`80.9% → 89.4%`, paired McNemar `p = 0.219`) and yielded a statistically consistent `dev` **MRR gain (`0.684 → 0.786`, paired delta `+0.101`, 95% CI `[+0.002, +0.202]`)**. On held-out `test` (`n = 23` answerable), `Rerank(800)` raised Precision@4 (`38.0% → 41.3%`) while Hit@4 moved from `91.3%` to `87.0%` (`1` question difference, McNemar `p = 1.0`), and `Chunk 500 + Rerank` reached `95.7%` (`22/23`). Warm CPU retrieval latency increased by **+0.11s at p50** (`0.103s → 0.217s`) and **+0.15s at p95** (`0.308s → 0.461s`). Because end-to-end `test` generation verification is still pending Groq quota reset, the reranker remains **opt-in** (`False` by default) in `app.py`.
+2. **No single retriever configuration reaches statistical significance on `test` (`n = 23`):** All `test` Hit@4 Wilson 95% intervals overlap (`78.3%` BM25 vs. `82.6%` Vector vs. `91.3%` Hybrid vs. `95.7%` Chunk 500 + Rerank; paired McNemar `p = 1.0`). Larger test sets (50+ answerable queries) are needed to separate close retrievers cleanly.
+3. **Chunk-size trade-off (suggestive only, inside CIs):** On `dev` (`n = 57`, `qwen/qwen3.8-27b` judge), `Chunk 500` improved Hit@4 (`83.0% → 89.4%`) while end-to-end correctness was slightly lower (`83.3% → 80.7%`, paired delta `-2.6%`, 95% CI `[-13.2%, +8.8%]`). While well within noise, per-item failure analysis (`eval/FAILURES.md`) suggests 500-char chunks split tables (`q16`, `q20`) across boundaries (`exact_term` `90.0% → 70.0%`).
+4. **Query rewriting is the clearest observed retrieval lift (`n = 12`):** Enabling `condense_question()` on `follow_up` queries raised retrieval Hit@4 from **`75.0%` (`9/12`, Wilson 95% CI `[46.8–91.1%]`) to `100.0%` (`12/12`, Wilson 95% CI `[75.8–100.0%]`)** and MRR from **`0.667 → 0.944`** (paired delta `+25.0%`, McNemar `p = 0.25`).
+5. **Why `dev` retrieval-only vs. end-to-end Hit@4 differ by +2.1% (`80.9%` vs. `83.0%`, `87.2%` vs. `89.4%`):** Retrieval-only ablation sweeps ran with `--no-rewrite` (`38/47` and `41/47`), whereas end-to-end `dev` runs executed the live LLM query rewriter (`+1` net follow-up hit → `39/47` and `42/47`).
+6. **Why `EnsembleRetriever` weights barely shift rankings:** LangChain's `EnsembleRetriever` fuses lists via **Reciprocal Rank Fusion (RRF)** (`weight / (rank + c)`), so rank position dominates over raw cosine/BM25 scores (`0.5 / 0.5` remains a balanced default).
+7. **False refusals (`14.9%` on `dev`) track retrieval misses, not prompt strictness:** All `7/47` false refusals occurred when the answer span was missing from the top-4 chunks (`0` prompt refusals when the answer was retrieved). Conversely, `unanswerable` refusal accuracy was `100.0%` (`10/10`) on `dev`.
 
 ---
 
@@ -200,18 +202,20 @@ The [`eval/`](eval/) suite benchmarks both the **retriever** and the **end-to-en
 
 #### 1. Dev vs. Held-Out Test Retrieval Ablations (760+ Chunks, 10 Docs, `Top-K=4`)
 
-| Configuration | `dev` Hit@4 | `dev` MRR | `dev` Prec@4 | `test` Hit@4 (95% CI) | `test` MRR | `test` Prec@4 |
+*(Note: `--no-rewrite` used on follow-ups for deterministic comparison. Proportions use **Wilson 95% CIs** on `test`; across `n = 23` answerable `test` queries, differences between top configs are within statistical noise.)*
+
+| Configuration | `dev` Hit@4 | `dev` MRR | `dev` Prec@4 | `test` Hit@4 (Wilson 95% CI) | `test` MRR | `test` Prec@4 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| BM25 only (`0.0 / 1.0`) | 80.9% | 0.665 | 29.3% | 78.3% [60.9–95.7%] | 0.728 | 32.6% |
-| Vector only (`1.0 / 0.0`) | 76.6% | 0.615 | 31.9% | 82.6% [65.2–95.7%] | 0.685 | 35.9% |
+| BM25 only (`0.0 / 1.0`) | 80.9% | 0.665 | 29.3% | 78.3% [58.1–90.3%] | 0.728 | 32.6% |
+| Vector only (`1.0 / 0.0`) | 76.6% | 0.615 | 31.9% | 82.6% [62.9–93.0%] | 0.685 | 35.9% |
 | Hybrid (`0.3 Vec / 0.7 BM25`) | 80.9% | 0.679 | 29.3% | — | — | — |
-| Hybrid (`0.5 Vec / 0.5 BM25`, Baseline) | 80.9% | 0.684 | 34.6% | 91.3% [78.3–100.0%] | 0.815 | 38.0% |
+| Hybrid (`0.5 Vec / 0.5 BM25`, Baseline) | 80.9% | 0.684 | 34.6% | 91.3% [73.2–97.6%] | 0.815 | 38.0% |
 | Hybrid (`0.7 Vec / 0.3 BM25`) | 76.6% | 0.665 | 31.9% | — | — | — |
-| Hybrid + MMR (`search_type="mmr"`) | 83.0% | 0.686 | 30.3% | 82.6% [65.2–95.7%] | 0.678 | 38.0% |
-| Hybrid + CrossEncoder Rerank (`12 → 4`) | **89.4%** | 0.786 | 39.9% | 87.0% [73.9–100.0%] | 0.765 | 41.3% |
-| `Chunk 500 / 75` | 87.2% | 0.734 | 38.8% | 91.3% [78.3–100.0%] | 0.707 | 37.0% |
-| **`Chunk 500 / 75` + CrossEncoder Rerank** | 87.2% | **0.794** | **41.5%** | **95.7% [87.0–100.0%]** | **0.870** | **45.6%** |
-| `BAAI/bge-small-en-v1.5` (`Chunk 800`) | 87.2% | 0.702 | 38.8% | 91.3% [78.3–100.0%] | **0.870** | 40.2% |
+| Hybrid + MMR (`search_type="mmr"`) | 83.0% | 0.686 | 30.3% | 82.6% [62.9–93.0%] | 0.678 | 38.0% |
+| Hybrid + CrossEncoder Rerank (`12 → 4`) | **89.4%** | 0.786 | 39.9% | 87.0% [67.9–95.5%] | 0.765 | 41.3% |
+| `Chunk 500 / 75` | 87.2% | 0.734 | 38.8% | 91.3% [73.2–97.6%] | 0.707 | 37.0% |
+| `Chunk 500 / 75` + CrossEncoder Rerank | 87.2% | **0.794** | **41.5%** | **95.7% [79.0–99.2%]** | **0.870** | **45.6%** |
+| `BAAI/bge-small-en-v1.5` (`Chunk 800`) | 87.2% | 0.702 | 38.8% | 91.3% [73.2–97.6%] | **0.870** | 40.2% |
 
 *(Dev Top-K sweep at `Hybrid 0.5/0.5, Chunk 800`: `K=2` Hit `74.5%` / Prec `47.9%`; `K=4` Hit `80.9%` / Prec `34.6%`; `K=6` Hit `89.4%` / Prec `28.0%`; `K=8` Hit `91.5%` / Prec `23.7%`.)*
 
@@ -220,43 +224,48 @@ The [`eval/`](eval/) suite benchmarks both the **retriever** and the **end-to-en
 
 #### 2. Query-Rewriter Ablation (`follow_up` Category, `n = 12`, `Top-K=4`)
 
-| Setting | Hit@4 (95% CI) | MRR (95% CI) | Recall@4 | Prec@4 |
+| Setting | Hit@4 (Wilson 95% CI) | MRR (Bootstrap 95% CI) | Recall@4 | Prec@4 |
 | :--- | :---: | :---: | :---: | :---: |
-| Without Query Rewriter (`--no-rewrite`) | 75.0% [50.0–100.0%] | 0.667 [0.417–0.875] | 70.8% | 25.0% |
-| **With Query Rewriter (`condense_question`)** | **100.0% [100.0–100.0%]** | **0.944 [0.833–1.000]** | **95.8%** | **37.5%** |
+| Without Query Rewriter (`--no-rewrite`) | 75.0% [46.8–91.1%] | 0.667 [0.417–0.875] | 70.8% | 25.0% |
+| **With Query Rewriter (`condense_question`)** | **100.0% [75.8–100.0%]** | **0.944 [0.833–1.000]** | **95.8%** | **37.5%** |
 
 #### 3. End-to-End Chunk Size (`dev`, `n = 57`, `openai/gpt-oss-20b`, Cross-Family Judge: `qwen/qwen3.8-27b`)
 
-| Config | Hit@4 | Correctness (95% CI) | Faithfulness (95% CI) | Refusal Acc | p50 / p95 Latency |
+| Config | Hit@4 (Rewrite) | Correctness (95% CI) | Faithfulness (95% CI) | Refusal Acc | p50 / p95 Latency |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **`Chunk 800 / 120`** | 83.0% | **83.3% [74.6–91.2%]** | **97.4% [93.0–100.0%]** | 87.7% | **1.03s / 1.88s** |
+| `Chunk 800 / 120` | 83.0% | 83.3% [74.6–91.2%] | 97.4% [93.0–100.0%] | 87.7% | **1.03s / 1.88s** |
 | `Chunk 500 / 75` | **89.4%** | 80.7% [71.0–89.5%] | 94.7% [90.3–98.2%] | **91.2%** | 1.29s / 2.10s |
 
-*Per-category breakdown (`Chunk 800` dev):* `factual` `100.0%` corr, `exact_term` `90.0%`, `conceptual` `80.0%`, `follow_up` `68.8%`, `multi_hop` `55.6%`, `unanswerable` `100.0%` refusal (`0` hallucinations).
+*Per-category breakdown (`Chunk 800` dev):* `factual` `100.0%`, `exact_term` `90.0%`, `conceptual` `80.0%`, `follow_up` `68.8%`, `multi_hop` `55.6%`, `unanswerable` `100.0%` refusal (`0` hallucinations).
 
-#### 4. Model Comparison (32-Question Pre-Expansion Benchmark, `Hybrid 0.5/0.5`, `Top-K=4`, Judge: `openai/gpt-oss-120b`)
+#### 4. Legacy Pre-Expansion Model Comparison (32q Benchmark, 183 Chunks, Same-Family `openai/gpt-oss-120b` Judge)
+
+*(Note: This table predates the 10-document corpus expansion, `dev`/`test` split, and cross-family Qwen judge; `Avg Latency` includes rate-limit wait time. A cross-family `test`-split model comparison is pending Groq daily quota reset.)*
 
 | Model | Hit@4 | Correctness | Faithfulness | Token F1 | Refusal Acc | Avg Latency |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `openai/gpt-oss-20b` | 92.6% | **85.9%** | 92.2% | 0.451 | 90.6% | **1.60s** |
-| `openai/gpt-oss-120b` | 92.6% | 84.4% | **93.8%** | **0.453** | 90.6% | 8.53s |
+| `openai/gpt-oss-20b` | 92.6% | 85.9% | 92.2% | 0.451 | 90.6% | **1.60s** |
+| `openai/gpt-oss-120b` | 92.6% | 84.4% | 93.8% | 0.453 | 90.6% | 8.53s |
 
 ![Chunk and Model Tradeoffs](eval/charts/chunk_and_model_tradeoffs.png)
 
-#### 5. Human vs. Cross-Family Judge Agreement (`n = 25`, [`eval/human_labels.jsonl`](eval/human_labels.jsonl))
+#### 5. Reference Label vs. Cross-Family Judge Agreement (`n = 25`, [`eval/reference_labels.jsonl`](eval/reference_labels.jsonl))
 
-| Metric | Binary Agreement | Exact Score Agreement | Cohen's Kappa | MAE |
+*(Small audited sample of 25 `dev` baseline outputs; reported as raw counts alongside agreement metrics.)*
+
+| Metric | Exact / Binary Match | Exact Score Agreement | Cohen's Kappa | MAE |
 | :--- | :---: | :---: | :---: | :---: |
-| **Correctness (`qwen/qwen3.8-27b`)** | 100.0% | 100.0% | 1.000 | 0.00 |
-| **Faithfulness (`qwen/qwen3.8-27b`)** | 96.0% | 96.0% | — *(all human labels ≥ 0.5)* | 0.04 |
+| **Correctness (`qwen/qwen3.8-27b`)** | **25 of 25** (100.0%) | 100.0% | 1.000 | 0.00 |
+| **Faithfulness (`qwen/qwen3.8-27b`)** | **24 of 25** (96.0%) | 96.0% | — *(all ref. labels ≥ 0.5)* | 0.04 |
 
 ---
 
 ### Limitations & Next Steps
 
-* **Groq free-tier 200k TPD cap:** Running >230 evaluation & judge calls in a single day exhausted the 200,000 tokens-per-day quota across `openai/gpt-oss-20b`, `openai/gpt-oss-120b`, and `qwen/qwen3.8-27b`, pausing the `3x` repeated held-out `test` generation runs (`--repeats 3`). Deterministic `test` retrieval ablations are complete across all 8 configs, and `eval/run_eval.py --split test --repeats 3` can be run once the daily token window resets.
-* **Sample size & confidence intervals:** Even at 85 questions (`47` answerable `dev`, `23` answerable `test`), bootstrap 95% CIs on `test` span ~13–20 percentage points; small gaps like `87.0%` vs. `91.3%` (`1` question) fall within noise.
+* **Pending held-out `test` generation runs (Groq 200k TPD cap):** Running >230 evaluation & judge calls in one day exhausted the 200,000 tokens-per-day free-tier quota across `openai/gpt-oss-20b`, `openai/gpt-oss-120b`, and `qwen/qwen3.8-27b`, deferring the `3x` repeated held-out `test` end-to-end runs (`baseline` vs. `--rerank` and `20b` vs. `120b`). Deterministic `test` retrieval ablations are complete across all 8 configs.
+* **Sample size & confidence intervals:** With `23` answerable `test` questions, Wilson 95% CIs span ~13–25 points and no retriever difference on `test` is statistically significant (`McNemar p = 1.0`). Expanding to 50+ answerable `test` queries will tighten intervals.
 * **Page-level vs. chunk-level ground truth:** Retrieval metrics validate `(source, page)` matches (or `source` for `.txt`), so retrieving the wrong chunk on the right page (e.g., `q23`, `q50`, `q61` in [`eval/FAILURES.md`](eval/FAILURES.md)) still scores `hit_rate = 1.0` even when generation lacks the answer span.
+* **Dirty git state during `dev` runs:** Early `dev` JSONs recorded `git_dirty: true` because they were executed while developing the benchmark; final retrieval/CI runs after commit will record clean git SHAs.
 * **Domain scope:** The sample corpus covers 10 ML/RAG documents (760 chunks); cross-domain tables, OCR PDFs, and multi-language retrieval are not yet covered.
 
 ---
