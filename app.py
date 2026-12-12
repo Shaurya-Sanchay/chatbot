@@ -87,6 +87,7 @@ with st.sidebar:
                 upload_paths = save_uploads(uploaded)
                 docs = load_documents(upload_paths)
                 _, chunk_count = add_documents_to_store(docs)
+                st.session_state["kb_cleared"] = False
                 st.success(
                     f"Indexed {len(upload_paths)} file(s) into {chunk_count} chunk(s) in ChromaDB."
                 )
@@ -98,6 +99,7 @@ with st.sidebar:
             docs = load_sample_documents()
             store = build_vector_store(docs)
             chunk_count = get_store_chunk_count(store)
+            st.session_state["kb_cleared"] = False
             st.success(f"Indexed {len(docs)} sample document(s) ({chunk_count} chunks).")
         except Exception as exc:
             st.error(str(exc))
@@ -106,6 +108,7 @@ with st.sidebar:
         try:
             clear_knowledge_base()
             st.session_state.messages = []
+            st.session_state["kb_cleared"] = True
             st.success("Knowledge base and uploaded files cleared.")
             st.rerun()
         except Exception as exc:
@@ -113,6 +116,13 @@ with st.sidebar:
 
     store = get_vector_store()
     chunk_count = get_store_chunk_count(store)
+    if chunk_count == 0 and not st.session_state.get("kb_cleared", False):
+        sample_docs = load_sample_documents()
+        if sample_docs:
+            with st.spinner("Building initial knowledge base from sample docs..."):
+                store = build_vector_store(sample_docs)
+                chunk_count = get_store_chunk_count(store)
+
     if chunk_count > 0:
         st.info(f"Knowledge base is ready ({chunk_count} chunks).")
     else:
@@ -120,7 +130,7 @@ with st.sidebar:
 
     st.divider()
     st.markdown(
-        "**Requires** `GROQ_API_KEY` in `.env` "
+        "**Requires** `GROQ_API_KEY` in `.env` or host Secrets "
         "(free at [console.groq.com](https://console.groq.com/keys))"
     )
 

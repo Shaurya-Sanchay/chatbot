@@ -1,3 +1,12 @@
+---
+title: Hybrid RAG Chatbot
+emoji: 💬
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+---
+
 # Hybrid RAG Chatbot (LangChain + ChromaDB + Groq)
 
 A Retrieval-Augmented Generation (RAG) chatbot built with **LangChain**, **ChromaDB**, **BM25 Hybrid Search**, **HuggingFace Embeddings** (`all-MiniLM-L6-v2`), **Groq LLMs** (`openai/gpt-oss-20b` & `openai/gpt-oss-120b`), and **Streamlit**.
